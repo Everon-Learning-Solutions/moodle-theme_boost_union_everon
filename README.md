@@ -1,7 +1,7 @@
 moodle-theme_boost_union_everon
 ===============================
 
-**Everon** is a Boost Union child theme for Project Theme (Jason Dorey).
+**Everon** is a Boost Union child theme for Everon Learning Solutions.
 
 It is scaffolded from [moodle-theme_boost_union_child](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union_child) and inherits Boost Union at runtime (`$THEME->parents = ['boost_union', 'boost']`).
 
