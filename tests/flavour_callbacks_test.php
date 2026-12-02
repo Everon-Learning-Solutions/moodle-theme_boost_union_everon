@@ -24,6 +24,8 @@
 
 namespace theme_boost_union_everon;
 
+require_once(__DIR__ . '/../lib.php');
+
 /**
  * Covers the Boost Union flavour callbacks and the absence of the runtime patcher.
  *
