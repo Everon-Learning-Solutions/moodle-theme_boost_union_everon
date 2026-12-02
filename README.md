@@ -8,7 +8,7 @@ It is scaffolded from [moodle-theme_boost_union_child](https://github.com/moodle
 ## Requirements
 
 - Moodle **5.3** (`$plugin->requires` = `2026100500`, `$plugin->supported` = `[503, 503]`)
-- [theme_boost_union](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union) **v5.2-r13+** (dependency pinned to `2026042019`)
+- [theme_boost_union](https://github.com/moodle-an-hochschulen/moodle-theme_boost_union) **v5.3-r2 or newer**. `$plugin->dependencies` requires plugin version `2026100501` or higher. The v5.3-r1 tag is `2026100500` and does not satisfy that dependency. Verified with v5.3-r4 (`2026100505`).
 
 ## Installation
 
@@ -18,12 +18,10 @@ Install to folder:
 /theme/boost_union_everon
 ```
 
-1. Install / upgrade **Boost Union** for Moodle 5.3 first.
+1. Install or upgrade **Boost Union v5.3-r2 or newer** for Moodle 5.3 first.
 2. Copy this plugin to `/theme/boost_union_everon` (or install `theme_boost_union_everon.zip` via Site administration → Plugins → Install plugins).
 3. Visit Site administration → Notifications to install.
 4. Site administration → Appearance → Theme selector → enable **Everon**.
-
-See [everon-install.md](../../docs/everon-install.md) in the Project store for full notes.
 
 ## Initial look
 

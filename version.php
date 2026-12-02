@@ -34,7 +34,8 @@ $plugin->release = 'v5.3-r44';
 $plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_STABLE;
-// Pinned to Boost Union v5.3-r1+ (https://github.com/moodle-an-hochschulen/moodle-theme_boost_union).
+// Minimum Boost Union is 2026100501 (https://github.com/moodle-an-hochschulen/moodle-theme_boost_union).
+// The v5.3-r1 tag is 2026100500 and is not enough. v5.3-r2 (2026100502) is the first release that satisfies this.
 // Tenant flavours use Boost Union callbacks extend_flavour_cache_key and flavour_applies
 // (patches/upstream/boost-union-flavour-callbacks.patch). Everon does not rewrite flavourslib.php.
 $plugin->dependencies = ['theme_boost_union' => 2026100501];
