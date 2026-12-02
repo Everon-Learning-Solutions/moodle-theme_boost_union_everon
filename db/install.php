@@ -23,8 +23,11 @@
  */
 
 /**
- * Post-install: migrate legacy theme_everon artefacts if present, then ensure
- * the local Boost Union flavourslib tenant hook is applied.
+ * Post-install: migrate legacy theme_everon artefacts if present.
+ *
+ * Tenant flavour matching is provided by Boost Union callbacks
+ * (extend_flavour_cache_key, flavour_applies). This install does not edit
+ * theme/boost_union/flavours/flavourslib.php.
  *
  * @return bool
  */
@@ -49,6 +52,5 @@ function xmldb_theme_boost_union_everon_install() {
         $DB->set_field('config_plugins', 'plugin', 'theme_boost_union_everon', ['id' => $row->id]);
     }
 
-    \theme_boost_union_everon\local\boost_union_flavour_hook::ensure_applied();
     return true;
 }

@@ -29,11 +29,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_boost_union_everon';
-$plugin->version = 2026112603;
-$plugin->release = 'v5.3-r43';
+$plugin->version = 2026120100;
+$plugin->release = 'v5.3-r44';
 $plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_STABLE;
 // Pinned to Boost Union v5.3-r1+ (https://github.com/moodle-an-hochschulen/moodle-theme_boost_union).
-// Local flavourslib tenant hook auto-reapplied on after_config + Everon install/upgrade/status check.
+// Tenant flavours use Boost Union callbacks extend_flavour_cache_key and flavour_applies
+// (patches/upstream/boost-union-flavour-callbacks.patch). Everon does not rewrite flavourslib.php.
 $plugin->dependencies = ['theme_boost_union' => 2026100501];

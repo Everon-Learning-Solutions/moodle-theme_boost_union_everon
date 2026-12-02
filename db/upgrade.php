@@ -52,8 +52,7 @@ function xmldb_theme_boost_union_everon_upgrade($oldversion) {
     }
 
     if ($oldversion < 2026111700) {
-        // Re-apply local Boost Union flavourslib tenant hook after BU upgrades wipe it.
-        \theme_boost_union_everon\local\boost_union_flavour_hook::ensure_applied();
+        // Retired in 2026120100: Everon no longer rewrites Boost Union flavourslib.php.
         upgrade_plugin_savepoint(true, 2026111700, 'theme', 'boost_union_everon');
     }
 
@@ -65,16 +64,20 @@ function xmldb_theme_boost_union_everon_upgrade($oldversion) {
             $dbman->rename_table($oldtable, 'theme_boost_union_everon_flavour_apply');
         }
 
-        // Re-apply Boost Union flavourslib hook against the new frankenstyle class names.
-        \theme_boost_union_everon\local\boost_union_flavour_hook::ensure_applied();
         upgrade_plugin_savepoint(true, 2026111900, 'theme', 'boost_union_everon');
     }
 
     if ($oldversion < 2026112300) {
-        // after_config auto-repatch: heal flavourslib when Boost Union upgrades wipe the hook
-        // without an Everon version bump. Confirm hook now and remember BU version.
-        \theme_boost_union_everon\local\boost_union_flavour_hook::ensure_applied_if_needed();
+        // Retired in 2026120100: after_config no longer re-applies a flavourslib patch.
         upgrade_plugin_savepoint(true, 2026112300, 'theme', 'boost_union_everon');
+    }
+
+    if ($oldversion < 2026120100) {
+        // Tenant flavour matching now uses Boost Union extend_flavour_cache_key and
+        // flavour_applies callbacks. Drop the remembered parent-version marker from the
+        // old runtime rewriter; it is unused.
+        unset_config('flavour_hook_bu_version', 'theme_boost_union_everon');
+        upgrade_plugin_savepoint(true, 2026120100, 'theme', 'boost_union_everon');
     }
 
     return true;

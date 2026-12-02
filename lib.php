@@ -196,7 +196,33 @@ function theme_boost_union_everon_pluginfile($course, $cm, $context, $filearea, 
 }
 
 /**
- * Moodle Checks API: status of the local Boost Union flavourslib tenant hook.
+ * Boost Union callback: add the active MuTMS tenant to the flavours session cache key.
+ *
+ * Invoked from theme_boost_union_get_flavour_which_applies() via extend_flavour_cache_key.
+ * The fragment is "t" plus the tenant id (0 when matching is off or no tenant is active),
+ * so the key stays "{category}_t{tenant}" and does not reuse another tenant's entry.
+ *
+ * @return string
+ */
+function theme_boost_union_everon_extend_flavour_cache_key(): string {
+    return 't' . \theme_boost_union_everon\local\flavours::cache_tenant_key();
+}
+
+/**
+ * Boost Union callback: whether this flavour applies to the active MuTMS tenant.
+ *
+ * Checked after Boost Union's category and cohort rules. The first callback that
+ * returns true wins.
+ *
+ * @param \stdClass $flavour Row from theme_boost_union_flavours
+ * @return bool
+ */
+function theme_boost_union_everon_flavour_applies(\stdClass $flavour): bool {
+    return \theme_boost_union_everon\local\flavours::applies_to_active_tenant($flavour);
+}
+
+/**
+ * Moodle Checks API: status of the Boost Union child-theme flavour callbacks.
  *
  * @return \core\check\check[]
  */
@@ -252,10 +278,6 @@ function theme_boost_union_everon_page_init(\moodle_page $page): void {
     global $CFG;
 
     require_once($CFG->dirroot . '/theme/boost_union_everon/locallib.php');
-
-    // Belt-and-suspenders with after_config: heal flavourslib if hooks cache was stale
-    // after a deploy, or after_config could not write yet.
-    \theme_boost_union_everon\local\boost_union_flavour_hook::ensure_applied_if_needed();
 
     $www = '/theme/boost_union_everon';
 

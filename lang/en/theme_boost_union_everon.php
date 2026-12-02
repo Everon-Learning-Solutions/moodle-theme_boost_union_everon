@@ -238,12 +238,13 @@ $string['flavourtenantsneedmutenancy'] = 'MuTMS multi-tenancy (tool_mutenancy) i
 $string['flavourtenantsnone'] = 'No Boost Union flavours exist yet. Create a flavour under Boost Union → Flavours, then return here to map it to tenants.';
 $string['flavourtenantstenantsnone'] = 'No active MuTMS tenants were found.';
 
-// Status check: Boost Union flavourslib local hook.
-$string['checkflavourhookok'] = 'Boost Union flavourslib includes the Everon MuTMS tenant hook.';
-$string['checkflavourhookok_details'] = 'Tenant-mapped flavours can apply (navbar colour, Look assets). Upstream child-theme callbacks will replace this local hook when available.';
-$string['checkflavourhookreapplied'] = 'Boost Union flavourslib was missing the Everon MuTMS tenant hook; it was re-applied ({$a}).';
-$string['checkflavourhookmissing'] = 'Boost Union flavourslib is missing the Everon MuTMS tenant hook.';
-$string['checkflavourhookmissing_details'] = 'A Boost Union upgrade likely overwrote flavourslib.php. Re-run Everon upgrade, open this status check again as a user that can write the file, or apply theme/boost_union_everon/patches/boost_union-flavour-tenant-hook.patch from the Moodle public root, then purge caches.';
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Boost Union flavours call child-theme callbacks, and Everon implements them.';
+$string['checkflavourhookok_details'] = 'Tenant-mapped flavours apply through theme_boost_union_everon_extend_flavour_cache_key and theme_boost_union_everon_flavour_applies. Everon does not rewrite flavourslib.php.';
+$string['checkflavourhookmissing'] = 'Boost Union flavourslib.php does not call child-theme flavour callbacks.';
+$string['checkflavourhookmissing_details'] = 'Apply theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch once to theme/boost_union/flavours/flavourslib.php from the Moodle public root, then purge caches. Do not apply the retired patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'Boost Union flavourslib.php still contains the retired Everon local hook.';
+$string['checkflavourhooklegacy_details'] = 'Replace the Everon-specific block with patches/upstream/boost-union-flavour-callbacks.patch. Do not keep both. Everon will not rewrite the file.';
 $string['checkflavourhookmissingbu'] = 'Boost Union flavourslib.php was not found.';
 $string['checkflavourhookmissingbu_details'] = 'Install theme_boost_union before Everon MuTMS tenant flavours can apply.';
 

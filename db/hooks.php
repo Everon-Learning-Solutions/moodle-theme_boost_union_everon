@@ -17,6 +17,9 @@
 /**
  * Theme Everon - Hook callbacks.
  *
+ * The after_config rewriter that patched Boost Union flavourslib.php was removed
+ * in v5.3-r44. Tenant matching uses Boost Union plugin callbacks instead.
+ *
  * @package    theme_boost_union_everon
  * @copyright  2026 Project Theme / Jason Dorey
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -24,10 +27,4 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$callbacks = [
-    [
-        'hook' => \core\hook\after_config::class,
-        'callback' => \theme_boost_union_everon\local\hook\after_config::class . '::callback',
-        'priority' => 0,
-    ],
-];
+$callbacks = [];

@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Status check: Boost Union flavourslib Everon tenant hook.
+ * Status check: Boost Union child-theme flavour callbacks.
+ *
+ * Reads flavourslib.php only. It does not write the file or invoke a shell.
  *
  * @package    theme_boost_union_everon
  * @copyright  2026 Project Theme / Jason Dorey
@@ -25,10 +27,9 @@
 namespace theme_boost_union_everon\check;
 
 use core\check\result;
-use theme_boost_union_everon\local\boost_union_flavour_hook as flavour_hook_helper;
 
 /**
- * Reports whether the local Boost Union flavourslib hook is present.
+ * Reports whether Boost Union asks child themes which flavour applies.
  */
 class flavour_hook extends \core\check\check {
 
@@ -48,12 +49,15 @@ class flavour_hook extends \core\check\check {
     }
 
     /**
-     * Return result. Attempts a quiet re-apply when the hook is missing and the file is writable.
+     * Return result. Never rewrites flavourslib.php.
      *
      * @return result
      */
     public function get_result(): result {
-        if (!flavour_hook_helper::flavourslib_exists()) {
+        global $CFG;
+
+        $path = $CFG->dirroot . '/theme/boost_union/flavours/flavourslib.php';
+        if (!is_readable($path)) {
             return new result(
                 result::INFO,
                 get_string('checkflavourhookmissingbu', 'theme_boost_union_everon'),
@@ -61,18 +65,30 @@ class flavour_hook extends \core\check\check {
             );
         }
 
-        if (!flavour_hook_helper::is_applied()) {
-            // Prefer restoring during the check when the web/CLI user can write flavourslib
-            // (typical after a Boost Union upgrade wiped the hook). after_config also heals
-            // this on ordinary page loads from v5.3-r38.
-            $outcome = flavour_hook_helper::ensure_applied_if_needed();
-            if (flavour_hook_helper::is_applied()) {
-                return new result(
-                    result::OK,
-                    get_string('checkflavourhookreapplied', 'theme_boost_union_everon', $outcome),
-                    get_string('checkflavourhookok_details', 'theme_boost_union_everon')
-                );
-            }
+        $contents = file_get_contents($path);
+        if ($contents === false) {
+            return new result(
+                result::INFO,
+                get_string('checkflavourhookmissingbu', 'theme_boost_union_everon'),
+                get_string('checkflavourhookmissingbu_details', 'theme_boost_union_everon')
+            );
+        }
+
+        if (str_contains($contents, 'Everon MuTMS tenant flavours (local hook)') ||
+                str_contains($contents, '\\theme_boost_union_everon\\local\\flavours')) {
+            return new result(
+                result::WARNING,
+                get_string('checkflavourhooklegacy', 'theme_boost_union_everon'),
+                get_string('checkflavourhooklegacy_details', 'theme_boost_union_everon')
+            );
+        }
+
+        $hascallbacks = str_contains($contents, "get_plugins_with_function('extend_flavour_cache_key'")
+            && str_contains($contents, "get_plugins_with_function('flavour_applies'");
+        $everonanswers = function_exists('theme_boost_union_everon_extend_flavour_cache_key')
+            && function_exists('theme_boost_union_everon_flavour_applies');
+
+        if (!$hascallbacks || !$everonanswers) {
             return new result(
                 result::WARNING,
                 get_string('checkflavourhookmissing', 'theme_boost_union_everon'),
