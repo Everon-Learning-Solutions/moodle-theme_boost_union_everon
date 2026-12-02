@@ -153,9 +153,9 @@ $string['launchpad_item_custompages'] = '自訂頁面';
 // Settings: Focus Mode tab (ported from theme_custom course focus).
 $string['focusmodetab'] = '專注模式';
 $string['focusmodeheading'] = '專注模式';
-$string['focusmodeheading_desc'] = '課程內容頁、儀表板（/my/）、「我的課程」（/my/courses.php）與 MuTMS 自訂首頁上的浮動控制項，可隱藏次要導覽與抽屜並加寬主要內容。偏好依課程或頁面儲存在瀏覽器（localStorage）中。';
+$string['focusmodeheading_desc'] = '課程首頁、章節頁與活動頁上的浮動控制項，可隱藏次要導覽與抽屜並加寬主要內容。偏好依課程儲存在瀏覽器（localStorage）中。';
 $string['enablefocusmode'] = '啟用專注模式';
-$string['enablefocusmode_desc'] = '在課程首頁、章節與活動頁面以及儀表板（/my/）、「我的課程」（/my/courses.php）與 MuTMS 自訂首頁顯示專注模式按鈕（右下角）。預設：是。';
+$string['enablefocusmode_desc'] = '在課程首頁、章節頁與活動頁顯示專注模式按鈕（右下角）。預設：是。';
 $string['focusmodeenable'] = '專注模式';
 $string['focusmodedisable'] = '結束專注模式';
 $string['focusmodenotice'] = '專注模式已開啟。點一下右下角的 × 即可關閉。';

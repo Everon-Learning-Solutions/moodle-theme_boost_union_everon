@@ -153,9 +153,9 @@ $string['launchpad_item_custompages'] = 'หน้าแบบกำหนดเ
 // Settings: Focus Mode tab (ported from theme_custom course focus).
 $string['focusmodetab'] = 'โหมดโฟกัส';
 $string['focusmodeheading'] = 'โหมดโฟกัส';
-$string['focusmodeheading_desc'] = 'ตัวควบคุมลอยบนหน้าเนื้อหาหลักสูตร แดชบอร์ด (/my/) หลักสูตรของฉัน (/my/courses.php) และหน้าแรกแบบกำหนดเองของ MuTMS ที่ซ่อนการนำทางรองและลิ้นชัก และขยายเนื้อหาหลัก ค่ากำหนดถูกเก็บต่อหลักสูตรหรือหน้าในเบราว์เซอร์ (localStorage)';
+$string['focusmodeheading_desc'] = 'ตัวควบคุมลอยบนหน้าหลักหลักสูตร หน้าส่วน และหน้ากิจกรรม ที่ซ่อนการนำทางรองและลิ้นชัก และขยายเนื้อหาหลัก ค่ากำหนดถูกเก็บต่อหลักสูตรในเบราว์เซอร์ (localStorage)';
 $string['enablefocusmode'] = 'เปิดใช้โหมดโฟกัส';
-$string['enablefocusmode_desc'] = 'แสดงปุ่มโหมดโฟกัส (มุมล่างขวา) บนหน้าหลักหลักสูตร ส่วน และกิจกรรม รวมถึงแดชบอร์ด (/my/) หลักสูตรของฉัน (/my/courses.php) และหน้าแรกแบบกำหนดเองของ MuTMS ค่าเริ่มต้น: ใช่';
+$string['enablefocusmode_desc'] = 'แสดงปุ่มโหมดโฟกัส (มุมล่างขวา) บนหน้าหลักหลักสูตร หน้าส่วน และหน้ากิจกรรม ค่าเริ่มต้น: ใช่';
 $string['focusmodeenable'] = 'โหมดโฟกัส';
 $string['focusmodedisable'] = 'ออกจากโหมดโฟกัส';
 $string['focusmodenotice'] = 'โหมดโฟกัสเปิดอยู่ คลิก × ที่มุมล่างขวาเพื่อปิด';

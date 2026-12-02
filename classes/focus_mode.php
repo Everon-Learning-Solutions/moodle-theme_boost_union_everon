@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Focus Mode helpers (distraction-free wide layout for courses, Dashboard, My courses, and MuTMS custom home).
+ * Focus Mode helpers (distraction-free wide layout for course home, section, and activity pages).
  *
  * Ported from theme_custom\course_focus (GPL).
  *
@@ -110,71 +110,20 @@ class focus_mode {
     }
 
     /**
-     * MuTMS custom home page (/admin/tool/muhome/index.php).
-     *
-     * Matches only the learner-facing custom home view (pagetype tool-muhome-index
-     * on the mydashboard layout), excluding tool_muhome admin management pages.
-     *
-     * @param \moodle_page $page
-     * @return bool
-     */
-    public static function is_muhome_page(\moodle_page $page): bool {
-        return $page->pagelayout === 'mydashboard'
-            && $page->pagetype === 'tool-muhome-index';
-    }
-
-    /**
-     * Dashboard (/my/) page, excluding MuTMS custom home pages that reuse mydashboard.
-     *
-     * @param \moodle_page $page
-     * @return bool
-     */
-    public static function is_dashboard_page(\moodle_page $page): bool {
-        if ($page->pagelayout !== 'mydashboard') {
-            return false;
-        }
-        // MuTMS custom home pages reuse mydashboard + content region — handled under 'muhome'.
-        if (self::is_muhome_page($page)) {
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * My courses (/my/courses.php) page.
-     *
-     * @param \moodle_page $page
-     * @return bool
-     */
-    public static function is_mycourses_page(\moodle_page $page): bool {
-        return $page->pagelayout === 'mycourses';
-    }
-
-    /**
      * Resolve the Focus Mode persistence scope for this page.
      *
-     * Returns numeric course id string on course content pages, 'muhome' on MuTMS
-     * custom home pages, 'dashboard' on /my/, 'mycourses' on /my/courses.php, or ''
-     * when Focus Mode does not apply.
+     * Returns the numeric course id on course home, section, and activity pages,
+     * or '' when Focus Mode does not apply.
      *
      * @param \moodle_page $page
      * @return string
      */
     public static function resolve_scope(\moodle_page $page): string {
-        if (self::is_course_content_page($page)) {
-            $courseid = self::resolve_course_id($page);
-            return $courseid > 1 ? (string) $courseid : '';
+        if (!self::is_course_content_page($page)) {
+            return '';
         }
-        if (self::is_muhome_page($page)) {
-            return 'muhome';
-        }
-        if (self::is_dashboard_page($page)) {
-            return 'dashboard';
-        }
-        if (self::is_mycourses_page($page)) {
-            return 'mycourses';
-        }
-        return '';
+        $courseid = self::resolve_course_id($page);
+        return $courseid > 1 ? (string) $courseid : '';
     }
 
     /**

@@ -1,5 +1,5 @@
 /**
- * Restore Focus Mode before first paint (course content pages, Dashboard, My courses, MuTMS custom home).
+ * Restore Focus Mode before first paint on course home, section, and activity pages.
  * Loaded synchronously from theme_boost_union_everon head — plain JS (no AMD).
  *
  * @package    theme_boost_union_everon
@@ -15,13 +15,6 @@
     var COURSE_VIEW_PATH = /\/course\/view\.php(\/|$)/;
     var COURSE_SECTION_PATH = /\/course\/section\.php(\/|$)/;
     var MOD_ACTIVITY_PATH = /\/mod\/[^/]+\/(?!index\.php)/;
-    var DASHBOARD_PATH = /\/my\/(index\.php)?$/;
-    var MYCOURSES_PATH = /\/my\/courses\.php(\/|$)/;
-    var MUHOME_PATH = /\/admin\/tool\/muhome\/(index\.php)?$/;
-
-    function isPageScope(scope) {
-        return scope === 'dashboard' || scope === 'mycourses' || scope === 'muhome';
-    }
 
     function isCourseScope(scope) {
         return /^\d+$/.test(scope) && parseInt(scope, 10) > 1;
@@ -32,9 +25,6 @@
             return '';
         }
         var value = String(raw).trim();
-        if (isPageScope(value)) {
-            return value;
-        }
         if (/^\d+$/.test(value)) {
             var id = parseInt(value, 10);
             return id > 1 ? String(id) : '';
@@ -93,43 +83,10 @@
         return normalizeScope(pageconfig.courseId);
     }
 
-    function isMuhomePage(body) {
-        if (!body) {
-            return false;
-        }
-        return body.id === 'page-tool-muhome-index'
-            || body.id === 'page-admin-tool-muhome-index'
-            || body.classList.contains('pagetype-tool-muhome-index')
-            || (body.classList.contains('pagelayout-mydashboard')
-                && body.classList.contains('path-admin-tool-muhome')
-                && !body.classList.contains('path-admin-tool-muhome-management'));
-    }
-
-    function getPageScopeFromContext() {
-        var body = global.document.body;
-        var path = global.location.pathname;
-        if ((body && (body.classList.contains('pagelayout-mycourses') || body.classList.contains('page-mycourses')))
-            || MYCOURSES_PATH.test(path)) {
-            return 'mycourses';
-        }
-        if (isMuhomePage(body) || MUHOME_PATH.test(path)) {
-            return 'muhome';
-        }
-        if ((body && (body.classList.contains('pagelayout-mydashboard') || body.classList.contains('path-my-index')))
-            || DASHBOARD_PATH.test(path)) {
-            return 'dashboard';
-        }
-        return '';
-    }
-
     function getScopeFromBody() {
         var fromPage = getScopeFromPageConfig();
         if (fromPage) {
             return fromPage;
-        }
-        var fromPageContext = getPageScopeFromContext();
-        if (fromPageContext) {
-            return fromPageContext;
         }
         var body = global.document.body;
         if (!body) {
@@ -182,9 +139,6 @@
         var scope = resolveScopeForRestore();
         if (!scope || !readStoredState(scope)) {
             return false;
-        }
-        if (isPageScope(scope)) {
-            return true;
         }
         var path = global.location.pathname;
         if (COURSE_VIEW_PATH.test(path) || COURSE_SECTION_PATH.test(path)) {

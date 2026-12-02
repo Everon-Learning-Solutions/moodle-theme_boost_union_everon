@@ -14,7 +14,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Focus Mode — wide layout toggle for course pages, Dashboard, My courses, and MuTMS custom home.
+ * Focus Mode — wide layout toggle for course home, section, and activity pages.
  * FAB injected into Boost footer floats (no Mustache fork).
  *
  * @module     theme_boost_union_everon/course_focus
@@ -40,15 +40,9 @@ define(['core/str'], function(Str) {
     const STORAGE_ACTIVE = 'theme_boost_union_everon_focus_active';
     const ACTIVE_CLASS = 'is-active';
     const BODY_AVAILABLE_CLASS = 'theme-boost-union-everon-focus-available';
-    const PAGE_SCOPES = ['dashboard', 'mycourses', 'muhome'];
     const COURSE_VIEW_PATH = /\/course\/view\.php(\/|$)/;
     const COURSE_SECTION_PATH = /\/course\/section\.php(\/|$)/;
     const MOD_ACTIVITY_PATH = /\/mod\/[^/]+\/(?!index\.php)/;
-    const DASHBOARD_PATH = /\/my\/(index\.php)?$/;
-    const MYCOURSES_PATH = /\/my\/courses\.php(\/|$)/;
-    const MUHOME_PATH = /\/admin\/tool\/muhome\/(index\.php)?$/;
-
-    const isPageScope = (scope) => PAGE_SCOPES.includes(scope);
 
     const isCourseScope = (scope) => /^\d+$/.test(scope) && parseInt(scope, 10) > 1;
 
@@ -57,9 +51,6 @@ define(['core/str'], function(Str) {
             return '';
         }
         const value = String(raw).trim();
-        if (isPageScope(value)) {
-            return value;
-        }
         if (/^\d+$/.test(value)) {
             const id = parseInt(value, 10);
             return id > 1 ? String(id) : '';
@@ -67,7 +58,7 @@ define(['core/str'], function(Str) {
         return '';
     };
 
-    const isValidScope = (scope) => isPageScope(scope) || isCourseScope(scope);
+    const isValidScope = (scope) => isCourseScope(scope);
 
     const storageKey = (scope) => STORAGE_PREFIX + scope;
 
@@ -151,37 +142,6 @@ define(['core/str'], function(Str) {
         return '';
     };
 
-    const isMuhomePage = (body) => {
-        if (!body) {
-            return false;
-        }
-        return body.id === 'page-tool-muhome-index'
-            || body.id === 'page-admin-tool-muhome-index'
-            || body.classList.contains('pagetype-tool-muhome-index')
-            || (body.classList.contains('pagelayout-mydashboard')
-                && body.classList.contains('path-admin-tool-muhome')
-                && !body.classList.contains('path-admin-tool-muhome-management'));
-    };
-
-    const getPageScopeFromContext = () => {
-        const body = document.body;
-        const path = window.location.pathname;
-        if (body?.classList?.contains('pagelayout-mycourses')
-            || body?.classList?.contains('page-mycourses')
-            || MYCOURSES_PATH.test(path)) {
-            return 'mycourses';
-        }
-        if (isMuhomePage(body) || MUHOME_PATH.test(path)) {
-            return 'muhome';
-        }
-        if (body?.classList?.contains('pagelayout-mydashboard')
-            || body?.classList?.contains('path-my-index')
-            || DASHBOARD_PATH.test(path)) {
-            return 'dashboard';
-        }
-        return '';
-    };
-
     const hasModActivityBodyClass = (body) => {
         for (const className of body.classList) {
             if (className.startsWith('path-mod-')) {
@@ -208,10 +168,6 @@ define(['core/str'], function(Str) {
         const fromPage = getScopeFromPageConfig();
         if (fromPage) {
             return fromPage;
-        }
-        const fromPageContext = getPageScopeFromContext();
-        if (fromPageContext) {
-            return fromPageContext;
         }
         const bodyId = normalizeScope(document.body?.dataset.themeEveronFocusId);
         if (bodyId) {
@@ -242,9 +198,6 @@ define(['core/str'], function(Str) {
         if (getScopeFromPageConfig()) {
             return true;
         }
-        if (getPageScopeFromContext()) {
-            return true;
-        }
         const body = document.body;
         if (!body) {
             return false;
@@ -270,10 +223,6 @@ define(['core/str'], function(Str) {
         return isValidScope(resolved);
     };
 
-    const closeDrawers = () => {
-        document.querySelector(SELECTORS.page)?.classList.remove('show-drawer-left', 'show-drawer-right');
-    };
-
     const isFocusModeActive = () => {
         return document.documentElement.classList.contains(HTML_CLASS)
             || document.body?.classList.contains(HTML_CLASS);
@@ -289,9 +238,10 @@ define(['core/str'], function(Str) {
         document.documentElement.classList.toggle(HTML_CLASS, enabled);
         document.body?.classList.toggle(HTML_CLASS, enabled);
         syncFocusLayoutStyles(enabled);
-        if (enabled) {
-            closeDrawers();
-        }
+        // Leave drawer open/closed classes alone. Focus CSS hides the drawers
+        // and clears page margins while the mode is on, then restores whatever
+        // state the user had when it turns off. Stripping show-drawer-* here
+        // desynced the drawer nodes (still .show) from #page.
     };
 
     const updateButton = (button, enabled, enableLabel, disableLabel) => {
