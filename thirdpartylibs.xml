@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>fonts</location>
+    <name>OpenDyslexic</name>
+    <description>OpenDyslexic Regular and Bold, bundled as a WOFF subset for the accessibility dyslexia font. The font name table was stripped from these files, so no upstream version number is recorded here.</description>
+    <version>bundled subset, name table stripped</version>
+    <license>OFL</license>
+    <licenseversion>1.1</licenseversion>
+    <repository>https://github.com/antijingoist/opendyslexic</repository>
+    <copyrights>
+      <copyright>2019 Abbie Gonzalez, with Reserved Font Name OpenDyslexic</copyright>
+    </copyrights>
+  </library>
+</libraries>

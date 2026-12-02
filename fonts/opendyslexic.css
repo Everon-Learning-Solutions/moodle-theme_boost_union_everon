@@ -1,8 +1,12 @@
 /**
  * OpenDyslexic — loaded directly (not via theme/styles.php) so font URLs resolve correctly.
  *
- * @package    theme_custom
- * @copyright  2026
+ * The @font-face rules are theme code and remain GPL. The font files
+ * OpenDyslexic-Regular.woff and OpenDyslexic-Bold.woff are not GPL.
+ * They are SIL Open Font License 1.1. See fonts/opendyslexic/OFL.txt.
+ *
+ * @package    theme_boost_union_everon
+ * @copyright  2026 Project Theme / Jason Dorey
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

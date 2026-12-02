@@ -1,7 +1,7 @@
 /**
  * Accessibility toolbar panel + site-wide adjustment classes.
  *
- * OpenDyslexic @font-face lives in /theme/custom/fonts/opendyslexic.css (direct load).
+ * OpenDyslexic @font-face lives in fonts/opendyslexic.css (direct load). The font files are SIL OFL 1.1.
  */
 
 /* —— Popover panel (override Boost collapsed visibility) —— */
