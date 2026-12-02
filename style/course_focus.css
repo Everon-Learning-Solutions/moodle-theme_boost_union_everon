@@ -224,6 +224,15 @@ html.theme-boost-union-everon-focus-mode .header-maxwidth {
     padding-right: 0 !important;
 }
 
+/* Header padding is cleared above, so the matching Boost inset on the main
+ * region would leave sections 15px to the right of the course title.
+ * The focus gutter is .main-inner's 1.25rem. */
+html.theme-boost-union-everon-focus-mode #page.drawers div[role="main"],
+body.theme-boost-union-everon-focus-mode #page.drawers div[role="main"] {
+    padding-left: 0;
+    padding-right: 0;
+}
+
 body.theme-boost-union-everon-focus-mode.limitedwidth.uses-drawers .sticky-footer-content,
 html.theme-boost-union-everon-focus-mode body.limitedwidth.uses-drawers .sticky-footer-content {
     max-width: min(92rem, calc(100vw - 2.5rem)) !important;
