@@ -6,6 +6,7 @@ Changes
 
 ### Rolling release
 
+* 2026-12-02 - Language packs: add the 35 English strings that were missing from ar, de, es, fr, id, it, ja, ko, ms, th, vi, zh_cn, and zh_tw (MuTMS compatibility, tenant flavour mapping, flavour callback status checks, activity icon filters, and the user menu title)
 * 2026-12-01 - Tenant flavours: use Boost Union `extend_flavour_cache_key` and `flavour_applies` callbacks (`patches/upstream/boost-union-flavour-callbacks.patch` applied once on flavourslib.php). Remove after_config / page_init runtime rewrite, `shell_exec`/`exec` patch apply, and surgical inserts into the parent theme (v5.3-r44)
 * 2026-11-26 - Launch Pad settings: connect `#theme_boost_union_everon_launchpad` to the built-in Launch Pad on both MuTMS and standard Moodle sites via native `launchpadmode` (`builtin` / `custom`) and `launchpadbuiltintiles` multicheckbox (filtered to installed plugins, gated with `hide_if`, zero new custom JS); standard Moodle built-in capability-aware tiles + learner `Custom reports` guard; all 14 language packs updated (v5.3-r43)
 * 2026-11-26 - Launch Pad: Workplace-aligned dynamic MuTMS panel when `tool_mutenancy` is active (tenant-scoped Primary tiles + `Global` divider/section with per-tile plugin & capability checks for Site Admins and Tenant Managers, plus non-`siteadmin` custom role packs; scrollable popover body; existing Everon chrome & non-MuTMS role packs unchanged; all 14 language packs updated) (v5.3-r42)

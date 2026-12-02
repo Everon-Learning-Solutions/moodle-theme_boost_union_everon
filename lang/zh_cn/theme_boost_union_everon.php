@@ -58,6 +58,10 @@ $string['accessibilityheading'] = '无障碍工具栏';
 $string['accessibilityheading_desc'] = '导航栏实用工具，可让每位用户调整内容、颜色和辅助工具。偏好设置保存在浏览器（localStorage）中，而非 Moodle 用户偏好。';
 $string['enableaccessibilitytool'] = '启用无障碍工具栏';
 $string['enableaccessibilitytool_desc'] = '在顶部导航栏（通知/消息旁边）显示无障碍图标并加载工具栏。默认：是。';
+$string['activityiconfiltersheading'] = '活动图标';
+$string['activityiconfiltersheading_desc'] = '为 Safari 提供用途配色滤镜（页面 SVG defs），并在 Boost 深色模式下使用浅色 monologo 滤镜。品牌图标保持不过滤；aimassign 的 monologo 不参与着色。';
+$string['enableactivityiconfilters'] = '活动图标滤镜';
+$string['enableactivityiconfilters_desc'] = '启用后，为核心 monologo 和文件图标加载 Safari 用途配色滤镜，并在 Boost 深色模式（`data-bs-theme="dark"`）下强制使用浅色/白色 monologo 滤镜。默认：是。';
 $string['accessibilitymenu'] = '无障碍选项';
 $string['a11ycontentadjustments'] = '内容调整';
 $string['a11ycoloradjustments'] = '颜色调整';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = '用户菜单磁贴';
 $string['usermenuheading_desc'] = '将个人资料用户菜单重新样式化为 Launch Pad 风格的磁贴网格（相同的 Boost 目标）。面板外观已与无障碍 / Launch Pad 一致。关闭以保留纵向链接列表。';
 $string['enableusermenutiles'] = '启用用户菜单磁贴';
 $string['enableusermenutiles_desc'] = '将个人资料用户菜单项显示为带 Font Awesome 图标的三列磁贴网格。默认：是。设为否以使用纵向列表。';
+$string['usermenumenu'] = '用户菜单';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = '导航栏';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = '在 /my/ 上以默认 Moodle / Boost Union �
 $string['enabledashboardlayout'] = '启用仪表板布局';
 $string['enabledashboardlayout_desc'] = '在仪表板上应用与“我的课程”相同的课程概览卡片外观（默认宽度为 1–3 列，专注模式下扩展至 4 列）。同时统一时间线/日历/即将发生区块表面，并柔化空状态以匹配。默认：是。请单独启用 Boost Union Outside（右侧）以显示右列。';
 $string['dashboardsurfacesnote'] = '启用仪表板布局后，Everon 还会应用共享的区块表面令牌（柔和边框、圆角、阴影），以及更平静的时间线/即将发生空状态样式，使辅助区块与课程卡片一致。';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'MuTMS 兼容';
+$string['mutmsheading_desc'] = '可选桥接，使 Everon 能与本站的 MuTMS 插件套件配合使用（项目、证书、目录、自定义主页、多租户外观及相关工具）。优先使用主题 CSS 和设置镜像——不派生 MuTMS 插件代码。';
+$string['enablemutmscompatibility'] = '启用 MuTMS 兼容';
+$string['enablemutmscompatibility_desc'] = '设为是时：（1）在 Everon / Boost 颜色模式下加载 MuTMS 表面 CSS；（2）使自定义主页（tool_muhome）不套用仪表板布局外观；（3）将租户的 Boost 外观（品牌色、SCSS、站点与登录背景）镜像到 Everon，并清除各租户的主题 CSS 缓存；（4）允许将 Boost Union Flavours 应用到 MuTMS 租户（在此 MuTMS 选项卡下方映射），并在没有 Flavour 徽标生效时使用精简的 MuTMS 徽标/网站图标作为回退——包括 forcelogin 会导致 Flavour 的 Look 文件重定向时的访客登录页。默认：否。请在安装 MuTMS 插件后再开启。';
+$string['flavourtenantspage'] = '租户外观方案';
+$string['flavourtenantsheading'] = '将外观方案应用到 MuTMS 租户';
+$string['flavourtenantsheading_desc'] = '在此将 Boost Union Flavours 映射到 MuTMS 租户。仅当 MuTMS 兼容开启时，匹配才会生效。';
+$string['flavourtenantsmap'] = '外观方案到租户的映射';
+$string['flavourtenantsmap_desc'] = '对每个外观方案，选择“应用到租户”，并选择它应匹配的 MuTMS 租户。';
+$string['flavourtenantssettingalert'] = '外观方案的 Look 资源（徽标、网站图标、SCSS 及相关控件）在 Boost Union Flavours 中配置。';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Boost Union Flavours 保存用于为某个情境打造品牌的 Look 资源（徽标、网站图标、SCSS 及相关控件）。在此 MuTMS 选项卡上，您只选择每个外观方案应用到哪些 MuTMS 租户。点击“Manage flavours”图标可打开 Boost Union Flavours 概览，并创建或编辑外观方案。';
+$string['flavourtenantsmapinvalid'] = '无法保存外观方案到租户的映射，因为提交的数据无效。';
+$string['flavourtenantsintro'] = '对每个 Boost Union 外观方案，选择在某个 MuTMS 租户处于活动状态时它是否应用。匹配使用与类别和队列相同的外观方案排序（第一个匹配者生效）。在一个外观方案内，先检查类别，再检查队列，然后是租户。若希望全租户外观方案在类别页面上优先于类别外观方案，请把它们放在 Flavours 列表中更靠前的位置。';
+$string['flavourapplytotenants'] = '应用到租户';
+$string['flavourapplytotenants_help'] = '设为是时，当所选 MuTMS 租户之一为活动租户（会话切换、强制租户或租户成员）时，此外观方案可以匹配。需要 Everon 的 MuTMS 兼容为开启。';
+$string['flavourtenants'] = '租户';
+$string['flavourtenants_help'] = '当“应用到租户”为是时，此外观方案应用到的 MuTMS 租户。';
+$string['flavourtenantsneedcompat'] = 'Everon 的 MuTMS 兼容已关闭。在您于本 MuTMS 选项卡上方启用之前，租户外观方案匹配保持不活动。';
+$string['flavourtenantsneedmutenancy'] = '本站未启用 MuTMS 多租户（tool_mutenancy）。';
+$string['flavourtenantsnone'] = '还没有 Boost Union 外观方案。请在 Boost Union → Flavours 中创建一个外观方案，然后返回此处将其映射到租户。';
+$string['flavourtenantstenantsnone'] = '未找到活动的 MuTMS 租户。';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Boost Union Flavours 会调用子主题回调，并且 Everon 已实现这些回调。';
+$string['checkflavourhookok_details'] = '映射到租户的外观方案通过 theme_boost_union_everon_extend_flavour_cache_key 和 theme_boost_union_everon_flavour_applies 应用。Everon 不会改写 flavourslib.php。';
+$string['checkflavourhookmissing'] = 'Boost Union 的 flavourslib.php 未调用子主题外观方案回调。';
+$string['checkflavourhookmissing_details'] = '请从 Moodle public 根目录，将 theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch 一次性应用到 theme/boost_union/flavours/flavourslib.php，然后清除缓存。不要应用已退役的 patches/boost_union-flavour-tenant-hook.patch。';
+$string['checkflavourhooklegacy'] = 'Boost Union 的 flavourslib.php 仍包含已退役的 Everon 本地钩子。';
+$string['checkflavourhooklegacy_details'] = '请用 patches/upstream/boost-union-flavour-callbacks.patch 替换 Everon 专用代码块。不要同时保留两者。Everon 不会改写该文件。';
+$string['checkflavourhookmissingbu'] = '未找到 Boost Union 的 flavourslib.php。';
+$string['checkflavourhookmissingbu_details'] = '请先安装 theme_boost_union，Everon 的 MuTMS 租户外观方案才能应用。';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Everon 主题不会存储任何用户的个人数据。无障碍和专注模式偏好仅保存在浏览器中。Launch Pad 链接、我的课程布局、我的课程统计、仪表板布局和紧凑导航栏是站点级管理设置。';

@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'Bar alat kebolehaksesan';
 $string['accessibilityheading_desc'] = 'Utiliti bar navigasi yang membolehkan setiap pengguna melaraskan kandungan, warna dan alat bantuan. Keutamaan disimpan dalam pelayar (localStorage), bukan dalam keutamaan pengguna Moodle.';
 $string['enableaccessibilitytool'] = 'Dayakan bar alat kebolehaksesan';
 $string['enableaccessibilitytool_desc'] = 'Tunjukkan ikon kebolehaksesan dalam bar navigasi atas (bersebelahan pemberitahuan/mesej) dan muatkan bar alat. Lalai: Ya.';
+$string['activityiconfiltersheading'] = 'Ikon aktiviti';
+$string['activityiconfiltersheading_desc'] = 'Penapis warna mengikut tujuan untuk Safari (SVG defs halaman) dan penapis monologo cerah dalam mod gelap Boost. Ikon berjenama kekal tanpa penapis; monologo aimassign dikecualikan daripada pewarnaan.';
+$string['enableactivityiconfilters'] = 'Penapis ikon aktiviti';
+$string['enableactivityiconfilters_desc'] = 'Apabila didayakan, muatkan penapis warna mengikut tujuan untuk Safari bagi monologo teras dan ikon fail, serta paksa penapis monologo cerah/putih di bawah mod gelap Boost (`data-bs-theme="dark"`). Lalai: Ya.';
 $string['accessibilitymenu'] = 'Pilihan kebolehaksesan';
 $string['a11ycontentadjustments'] = 'Pelarasan kandungan';
 $string['a11ycoloradjustments'] = 'Pelarasan warna';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'Jubin menu pengguna';
 $string['usermenuheading_desc'] = 'Gayakan semula menu profil sebagai grid jubin bergaya Launch Pad (destinasi Boost yang sama). Krom panel sudah sepadan dengan Kebolehaksesan / Launch Pad. Matikan untuk mengekalkan senarai pautan menegak.';
 $string['enableusermenutiles'] = 'Dayakan jubin menu pengguna';
 $string['enableusermenutiles_desc'] = 'Tunjukkan item menu profil sebagai grid jubin 3 lajur dengan ikon Font Awesome. Lalai: Ya. Tetapkan kepada Tidak untuk senarai menegak.';
+$string['usermenumenu'] = 'Menu pengguna';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'Bar navigasi';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'Kulit grid kad Papan Pemuka dan permukaan bl
 $string['enabledashboardlayout'] = 'Dayakan susun atur Papan Pemuka';
 $string['enabledashboardlayout_desc'] = 'Menggunakan krom kad Gambaran keseluruhan kursus yang sama seperti Kursus Saya pada Papan Pemuka (1–3 lajur pada lebar lalai, melebar kepada 4 lajur dalam Modus Fokus). Juga menyatukan permukaan blok Timeline / Calendar / Upcoming dan melembutkan keadaan kosong agar sepadan. Lalai: Ya. Dayakan Boost Union Outside (kanan) secara berasingan untuk lajur kanan.';
 $string['dashboardsurfacesnote'] = 'Apabila susun atur Papan Pemuka didayakan, Everon juga menggunakan token permukaan blok kongsi (sempadan lembut, jejari, bayang) dan gaya keadaan kosong Timeline / Upcoming yang lebih tenang supaya blok sokongan sepadan dengan kad kursus.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'Keserasian MuTMS';
+$string['mutmsheading_desc'] = 'Jambatan pilihan supaya Everon berfungsi dengan suite pemalam MuTMS di tapak ini (program, pensijilan, katalog, halaman utama tersuai, penampilan pelbagai penyewa dan alat berkaitan). Utamakan CSS tema dan pencerminan tetapan — kod pemalam MuTMS tidak difork.';
+$string['enablemutmscompatibility'] = 'Dayakan keserasian MuTMS';
+$string['enablemutmscompatibility_desc'] = 'Apabila Ya: (1) muatkan CSS permukaan MuTMS di bawah mod warna Everon / Boost; (2) kekalkan halaman utama tersuai (tool_muhome) di luar kulit susun atur Papan Pemuka; (3) cerminkan penampilan Boost penyewa (warna jenama, SCSS, latar tapak dan log masuk) ke dalam Everon dan kosongkan cache CSS tema bagi setiap penyewa; (4) benarkan flavour Boost Union digunakan pada penyewa MuTMS (petakan di bawah pada tab MuTMS ini) dan gunakan sandaran logo/favicon MuTMS yang nipis apabila tiada logo flavour yang menang — termasuk halaman log masuk tetamu apabila forcelogin akan mengubah hala fail Look flavour. Lalai: Tidak. Hidupkan selepas pemalam MuTMS dipasang.';
+$string['flavourtenantspage'] = 'Flavour penyewa';
+$string['flavourtenantsheading'] = 'Gunakan flavour pada penyewa MuTMS';
+$string['flavourtenantsheading_desc'] = 'Petakan flavour Boost Union kepada penyewa MuTMS di sini. Padanan hanya aktif semasa keserasian MuTMS dihidupkan.';
+$string['flavourtenantsmap'] = 'Pemetaan flavour ke penyewa';
+$string['flavourtenantsmap_desc'] = 'Bagi setiap flavour, pilih Gunakan pada penyewa dan pilih penyewa MuTMS yang patut dipadankan.';
+$string['flavourtenantssettingalert'] = 'Aset Look flavour (logo, favicon, SCSS dan kawalan berkaitan) dikonfigurasi dalam flavour Boost Union.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Flavour Boost Union menyimpan aset Look yang menjenamakan konteks (logo, favicon, SCSS dan kawalan berkaitan). Pada tab MuTMS ini anda hanya memilih penyewa MuTMS yang setiap flavour digunakan padanya. Klik ikon «Manage flavours» untuk membuka gambaran keseluruhan flavour Boost Union dan mencipta atau menyunting flavour.';
+$string['flavourtenantsmapinvalid'] = 'Pemetaan flavour ke penyewa tidak dapat disimpan kerana data yang dihantar tidak sah.';
+$string['flavourtenantsintro'] = 'Bagi setiap flavour Boost Union, pilih sama ada ia digunakan apabila penyewa MuTMS aktif. Padanan menggunakan tertib isihan flavour yang sama seperti kategori dan kohort (padanan pertama menang). Dalam sesuatu flavour, kategori disemak dahulu, kemudian kohort, kemudian penyewa. Letakkan flavour seluruh penyewa lebih tinggi dalam senarai Flavours apabila ia patut mengatasi flavour kategori pada halaman kategori.';
+$string['flavourapplytotenants'] = 'Gunakan pada penyewa';
+$string['flavourapplytotenants_help'] = 'Apabila Ya, flavour ini boleh sepadan semasa salah satu penyewa MuTMS yang dipilih ialah penyewa aktif (pertukaran sesi, penyewa paksa atau ahli penyewa). Memerlukan keserasian MuTMS Everon dihidupkan.';
+$string['flavourtenants'] = 'Penyewa';
+$string['flavourtenants_help'] = 'Penyewa MuTMS yang flavour ini digunakan padanya apabila Gunakan pada penyewa ialah Ya.';
+$string['flavourtenantsneedcompat'] = 'Keserasian MuTMS Everon dimatikan. Padanan flavour penyewa kekal tidak aktif sehingga anda mendayakannya di atas pada tab MuTMS ini.';
+$string['flavourtenantsneedmutenancy'] = 'Pelbagai penyewa MuTMS (tool_mutenancy) tidak aktif di tapak ini.';
+$string['flavourtenantsnone'] = 'Belum ada flavour Boost Union. Cipta flavour di bawah Boost Union → Flavours, kemudian kembali ke sini untuk memetakannya kepada penyewa.';
+$string['flavourtenantstenantsnone'] = 'Tiada penyewa MuTMS aktif ditemui.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Flavour Boost Union memanggil panggil balik tema anak, dan Everon melaksanakannya.';
+$string['checkflavourhookok_details'] = 'Flavour yang dipetakan kepada penyewa digunakan melalui theme_boost_union_everon_extend_flavour_cache_key dan theme_boost_union_everon_flavour_applies. Everon tidak menulis semula flavourslib.php.';
+$string['checkflavourhookmissing'] = 'flavourslib.php Boost Union tidak memanggil panggil balik flavour tema anak.';
+$string['checkflavourhookmissing_details'] = 'Gunakan theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch sekali pada theme/boost_union/flavours/flavourslib.php dari akar public Moodle, kemudian kosongkan cache. Jangan gunakan tampalan yang dibersarakan patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'flavourslib.php Boost Union masih mengandungi cangkuk tempatan Everon yang dibersarakan.';
+$string['checkflavourhooklegacy_details'] = 'Gantikan blok khusus Everon dengan patches/upstream/boost-union-flavour-callbacks.patch. Jangan kekalkan kedua-duanya. Everon tidak akan menulis semula fail itu.';
+$string['checkflavourhookmissingbu'] = 'flavourslib.php Boost Union tidak ditemui.';
+$string['checkflavourhookmissingbu_details'] = 'Pasang theme_boost_union sebelum flavour penyewa MuTMS Everon boleh digunakan.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Tema Everon tidak menyimpan sebarang data peribadi tentang mana-mana pengguna. Keutamaan Kebolehaksesan dan Modus Fokus disimpan dalam pelayar sahaja. Pautan Launch Pad, susun atur Kursus Saya, statistik Kursus Saya, susun atur Papan Pemuka dan bar navigasi padat ialah tetapan pentadbir seluruh tapak.';

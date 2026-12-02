@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'شريط إمكانية الوصول';
 $string['accessibilityheading_desc'] = 'أداة في شريط التنقل تتيح لكل مستخدم ضبط المحتوى واللون وأدوات المساعدة. تُخزَّن التفضيلات في المتصفح (localStorage) وليس في تفضيلات مستخدم Moodle.';
 $string['enableaccessibilitytool'] = 'تمكين شريط إمكانية الوصول';
 $string['enableaccessibilitytool_desc'] = 'إظهار أيقونة إمكانية الوصول في شريط التنقل العلوي (بجانب الإشعارات/الرسائل) وتحميل الشريط. الافتراضي: نعم.';
+$string['activityiconfiltersheading'] = 'أيقونات الأنشطة';
+$string['activityiconfiltersheading_desc'] = 'مرشحات ألوان حسب الغرض لمتصفح Safari (تعريفات SVG في الصفحة) ومرشحات monologo فاتحة في الوضع الداكن لـ Boost. تبقى أيقونات العلامات التجارية دون ترشيح، وتُستثنى شعارات aimassign الأحادية من التلوين.';
+$string['enableactivityiconfilters'] = 'مرشحات أيقونات الأنشطة';
+$string['enableactivityiconfilters_desc'] = 'عند التمكين، تُحمَّل مرشحات ألوان Safari حسب الغرض لشعارات monologo الأساسية وأيقونات الملفات، وتُفرض مرشحات monologo فاتحة/بيضاء في الوضع الداكن لـ Boost (`data-bs-theme="dark"`). الافتراضي: نعم.';
 $string['accessibilitymenu'] = 'خيارات إمكانية الوصول';
 $string['a11ycontentadjustments'] = 'ضبط المحتوى';
 $string['a11ycoloradjustments'] = 'ضبط الألوان';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'بلاطات قائمة المستخدم';
 $string['usermenuheading_desc'] = 'يعيد تصميم قائمة الملف الشخصي كشبكة بلاطات بأسلوب Launch Pad (نفس وجهات Boost). مظهر اللوحة يطابق بالفعل إمكانية الوصول / Launch Pad. عطّله للاحتفاظ بقائمة الروابط العمودية.';
 $string['enableusermenutiles'] = 'تمكين بلاطات قائمة المستخدم';
 $string['enableusermenutiles_desc'] = 'عرض عناصر قائمة الملف الشخصي كشبكة بلاطات من 3 أعمدة مع أيقونات Font Awesome. الافتراضي: نعم. عيّنه إلى لا للقائمة العمودية.';
+$string['usermenumenu'] = 'قائمة المستخدم';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'شريط التنقل';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'شبكة بطاقات ومظهر أسطح ا
 $string['enabledashboardlayout'] = 'تمكين تخطيط لوحة المعلومات';
 $string['enabledashboardlayout_desc'] = 'يطبّق نفس مظهر بطاقات نظرة عامة على المقررات كما في مقرراتي على لوحة المعلومات (1–3 أعمدة بالعرض الافتراضي، وتتوسّع إلى 4 أعمدة في وضع التركيز). كما يوحّد أسطح كتل المخطط الزمني / التقويم / القادمة ويخفّف حالات الفراغ لتطابقها. الافتراضي: نعم. فعّل Boost Union Outside (يمين) بشكل منفصل للعمود الأيمن.';
 $string['dashboardsurfacesnote'] = 'عند تمكين تخطيط لوحة المعلومات، تطبّق Everon أيضًا رموز سطح الكتل المشتركة (حد ناعم، نصف قطر، ظل) وتنسيقًا أكثر هدوءًا لحالات الفراغ في المخطط الزمني / القادمة بحيث تطابق الكتل الداعمة بطاقات المقررات.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'توافق MuTMS';
+$string['mutmsheading_desc'] = 'جسر اختياري كي يعمل Everon مع حزمة إضافات MuTMS في هذا الموقع (البرامج والشهادات والفهرس والصفحات الرئيسية المخصصة ومظهر تعدد المستأجرين والأدوات ذات الصلة). يُفضَّل CSS السمة وعكس الإعدادات، ولا يُشتق كود إضافات MuTMS.';
+$string['enablemutmscompatibility'] = 'تمكين توافق MuTMS';
+$string['enablemutmscompatibility_desc'] = 'عند نعم: (1) تحميل CSS سطح MuTMS ضمن أوضاع ألوان Everon / Boost؛ (2) إبقاء الصفحات الرئيسية المخصصة (tool_muhome) خارج مظهر تخطيط لوحة المعلومات؛ (3) عكس مظهر Boost للمستأجر (لون العلامة وSCSS وخلفيات الموقع وتسجيل الدخول) إلى Everon وإبطال ذاكرات CSS للسمة لكل مستأجر؛ (4) السماح لـ Flavours في Boost Union بالانطباق على مستأجري MuTMS (عيّنها أدناه في علامة MuTMS) واستخدام بديل رفيع لشعار/أيقونة MuTMS عندما لا يفوز شعار Flavour، بما في ذلك صفحة دخول الضيوف عندما يعيد forcelogin توجيه ملفات Look الخاصة بـ Flavour. الافتراضي: لا. فعّله بعد تثبيت إضافات MuTMS.';
+$string['flavourtenantspage'] = 'Flavour المستأجر';
+$string['flavourtenantsheading'] = 'تطبيق Flavour على مستأجري MuTMS';
+$string['flavourtenantsheading_desc'] = 'اربط هنا Flavour في Boost Union بمستأجري MuTMS. المطابقة نشطة فقط عندما يكون توافق MuTMS قيد التشغيل.';
+$string['flavourtenantsmap'] = 'تعيين Flavour إلى المستأجر';
+$string['flavourtenantsmap_desc'] = 'لكل Flavour، اختر التطبيق على المستأجرين وحدد مستأجري MuTMS الذين يجب أن يطابقهم.';
+$string['flavourtenantssettingalert'] = 'تُضبط أصول Look الخاصة بـ Flavour (الشعارات وأيقونة الموقع وSCSS وعناصر التحكم ذات الصلة) داخل Flavour في Boost Union.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />تحتفظ Flavour في Boost Union بأصول Look التي تسم سياقًا (الشعارات وأيقونة الموقع وSCSS وعناصر التحكم ذات الصلة). في علامة MuTMS هذه تختار فقط مستأجري MuTMS الذين ينطبق عليهم كل Flavour. انقر أيقونة Manage flavours لفتح نظرة عامة على Flavour في Boost Union وإنشاء Flavour أو تحريره.';
+$string['flavourtenantsmapinvalid'] = 'تعذر حفظ تعيين Flavour إلى المستأجر لأن البيانات المرسلة كانت غير صالحة.';
+$string['flavourtenantsintro'] = 'لكل Flavour في Boost Union، اختر ما إذا كان ينطبق عندما يكون مستأجر MuTMS نشطًا. تستخدم المطابقة ترتيب Flavour نفسه المستخدم للفئات والأفواج (أول تطابق يفوز). داخل Flavour تُفحص الفئات أولًا ثم الأفواج ثم المستأجرون. ضع Flavour على نطاق المستأجر أعلى في قائمة Flavours عندما يجب أن يتقدم على Flavour الفئة في صفحات الفئة.';
+$string['flavourapplytotenants'] = 'التطبيق على المستأجرين';
+$string['flavourapplytotenants_help'] = 'عند نعم، يمكن لهذا Flavour المطابقة بينما يكون أحد مستأجري MuTMS المحددين هو المستأجر النشط (تبديل الجلسة أو مستأجر مفروض أو عضو مستأجر). يتطلب تشغيل توافق MuTMS في Everon.';
+$string['flavourtenants'] = 'المستأجرون';
+$string['flavourtenants_help'] = 'مستأجرو MuTMS الذين ينطبق عليهم هذا Flavour عندما يكون التطبيق على المستأجرين نعم.';
+$string['flavourtenantsneedcompat'] = 'توافق MuTMS في Everon متوقف. تبقى مطابقة Flavour المستأجر غير نشطة إلى أن تفعّلها أعلاه في علامة MuTMS هذه.';
+$string['flavourtenantsneedmutenancy'] = 'تعدد المستأجرين في MuTMS‏ (tool_mutenancy) غير نشط في هذا الموقع.';
+$string['flavourtenantsnone'] = 'لا توجد Flavour في Boost Union بعد. أنشئ Flavour ضمن Boost Union → Flavours ثم ارجع إلى هنا لربطه بالمستأجرين.';
+$string['flavourtenantstenantsnone'] = 'لم يُعثر على مستأجري MuTMS نشطين.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'تستدعي Flavour في Boost Union ردود نداء السمة الفرعية، وEveron ينفّذها.';
+$string['checkflavourhookok_details'] = 'تُطبَّق Flavour المعيّنة لمستأجر عبر theme_boost_union_everon_extend_flavour_cache_key و theme_boost_union_everon_flavour_applies. لا يعيد Everon كتابة flavourslib.php.';
+$string['checkflavourhookmissing'] = 'لا يستدعي flavourslib.php في Boost Union ردود نداء Flavour للسمة الفرعية.';
+$string['checkflavourhookmissing_details'] = 'طبّق theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch مرة واحدة على theme/boost_union/flavours/flavourslib.php من جذر public في Moodle، ثم أزل الذواكر المؤقتة. لا تطبّق التصحيح المتقاعد patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'ما يزال flavourslib.php في Boost Union يحتوي على الخطاف المحلي المتقاعد لـ Everon.';
+$string['checkflavourhooklegacy_details'] = 'استبدل الكتلة الخاصة بـ Everon بـ patches/upstream/boost-union-flavour-callbacks.patch. لا تُبقِ الاثنين معًا. لن يعيد Everon كتابة الملف.';
+$string['checkflavourhookmissingbu'] = 'لم يُعثر على flavourslib.php في Boost Union.';
+$string['checkflavourhookmissingbu_details'] = 'ثبّت theme_boost_union قبل أن تتمكن Flavour مستأجر MuTMS في Everon من الانطباق.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'لا تخزّن سمة Everon أي بيانات شخصية عن أي مستخدم. تُخزَّن تفضيلات إمكانية الوصول ووضع التركيز في المتصفح فقط. روابط Launch Pad وتخطيط مقرراتي وإحصاءات مقرراتي وتخطيط لوحة المعلومات وشريط التنقل المضغوط هي إعدادات إدارة على مستوى الموقع.';

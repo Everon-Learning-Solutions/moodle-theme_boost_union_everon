@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'Barre d’accessibilité';
 $string['accessibilityheading_desc'] = 'Utilitaire de la barre de navigation permettant à chaque utilisateur d’ajuster le contenu, la couleur et les outils d’assistance. Les préférences sont stockées dans le navigateur (localStorage), pas dans les préférences utilisateur Moodle.';
 $string['enableaccessibilitytool'] = 'Activer la barre d’accessibilité';
 $string['enableaccessibilitytool_desc'] = 'Afficher l’icône d’accessibilité dans la barre supérieure (à côté des notifications/messages) et charger la barre. Par défaut : Oui.';
+$string['activityiconfiltersheading'] = 'Icônes d’activité';
+$string['activityiconfiltersheading_desc'] = 'Filtres de couleur par usage pour Safari (définitions SVG de la page) et filtres monologo clairs en mode sombre Boost. Les icônes de marque restent non filtrées ; les monologos aimassign sont exclus de la teinte.';
+$string['enableactivityiconfilters'] = 'Filtres des icônes d’activité';
+$string['enableactivityiconfilters_desc'] = 'Lorsque cette option est activée, charger les filtres de couleur par usage pour Safari pour les monologos du cœur et les icônes de fichier, et forcer des filtres monologo clairs/blancs en mode sombre Boost (`data-bs-theme="dark"`). Par défaut : Oui.';
 $string['accessibilitymenu'] = 'Options d’accessibilité';
 $string['a11ycontentadjustments'] = 'Ajustements du contenu';
 $string['a11ycoloradjustments'] = 'Ajustements des couleurs';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'Tuiles du menu utilisateur';
 $string['usermenuheading_desc'] = 'Restyle le menu de profil en une grille de tuiles style Launch Pad (mêmes destinations Boost). L’apparence du panneau correspond déjà à Accessibilité / Launch Pad. Désactivez pour conserver la liste verticale de liens.';
 $string['enableusermenutiles'] = 'Activer les tuiles du menu utilisateur';
 $string['enableusermenutiles_desc'] = 'Afficher les éléments du menu de profil en grille de tuiles à 3 colonnes avec des icônes Font Awesome. Par défaut : Oui. Mettez Non pour la liste verticale.';
+$string['usermenumenu'] = 'Menu utilisateur';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'Barre de navigation';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'Habillage optionnel de grille de cartes et d
 $string['enabledashboardlayout'] = 'Activer la disposition du Tableau de bord';
 $string['enabledashboardlayout_desc'] = 'Applique le même chrome de cartes Vue d’ensemble des cours que Mes cours sur le Tableau de bord (1 à 3 colonnes à la largeur par défaut, 4 colonnes en mode Focus). Unifie aussi les surfaces des blocs Chronologie / Calendrier / À venir et adoucit les états vides pour qu’ils correspondent. Par défaut : Oui. Activez Boost Union Outside (droite) séparément pour la colonne de droite.';
 $string['dashboardsurfacesnote'] = 'Lorsque la disposition du Tableau de bord est activée, Everon applique aussi des jetons de surface de bloc partagés (bordure douce, rayon, ombre) et un style d’état vide plus calme pour Chronologie / À venir afin que les blocs d’accompagnement correspondent aux cartes de cours.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'Compatibilité MuTMS';
+$string['mutmsheading_desc'] = 'Pont facultatif pour que Everon fonctionne avec la suite de plugins MuTMS sur ce site (programmes, certifications, catalogue, pages d’accueil personnalisées, apparence multi-locataire et outils associés). Privilégier le CSS du thème et la recopie des réglages — le code des plugins MuTMS n’est pas dupliqué.';
+$string['enablemutmscompatibility'] = 'Activer la compatibilité MuTMS';
+$string['enablemutmscompatibility_desc'] = 'Sur Oui : (1) charger le CSS de surface MuTMS sous les modes de couleur Everon / Boost ; (2) garder les pages d’accueil personnalisées (tool_muhome) hors de l’habillage de disposition du Tableau de bord ; (3) recopier l’apparence Boost du locataire (couleur de marque, SCSS, arrière-plans du site et de connexion) dans Everon et invalider les caches CSS du thème par locataire ; (4) permettre aux flavours Boost Union de s’appliquer aux locataires MuTMS (associez-les plus bas dans cet onglet MuTMS) et utiliser un repli discret de logo/favicon MuTMS lorsqu’aucun logo de flavour ne l’emporte — y compris sur la page de connexion des visiteurs lorsque forcelogin redirigerait les fichiers Look du flavour. Par défaut : Non. Activez après l’installation des plugins MuTMS.';
+$string['flavourtenantspage'] = 'Flavours de locataire';
+$string['flavourtenantsheading'] = 'Appliquer les flavours aux locataires MuTMS';
+$string['flavourtenantsheading_desc'] = 'Associez ici les flavours Boost Union aux locataires MuTMS. La correspondance n’est active que tant que la compatibilité MuTMS est activée.';
+$string['flavourtenantsmap'] = 'Association flavour / locataire';
+$string['flavourtenantsmap_desc'] = 'Pour chaque flavour, choisissez Appliquer aux locataires et sélectionnez les locataires MuTMS auxquels il doit correspondre.';
+$string['flavourtenantssettingalert'] = 'Les ressources Look du flavour (logos, favicon, SCSS et réglages associés) se configurent dans les flavours Boost Union.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Les flavours Boost Union contiennent les ressources Look qui donnent une marque à un contexte (logos, favicon, SCSS et réglages associés). Dans cet onglet MuTMS, vous choisissez seulement à quels locataires MuTMS chaque flavour s’applique. Cliquez sur l’icône « Manage flavours » pour ouvrir l’aperçu des flavours Boost Union et créer ou modifier un flavour.';
+$string['flavourtenantsmapinvalid'] = 'L’association flavour / locataire n’a pas pu être enregistrée, car les données envoyées étaient invalides.';
+$string['flavourtenantsintro'] = 'Pour chaque flavour Boost Union, indiquez s’il s’applique lorsqu’un locataire MuTMS est actif. La correspondance utilise le même ordre de tri des flavours que les catégories et les cohortes (le premier résultat l’emporte). Dans un flavour, les catégories sont vérifiées d’abord, puis les cohortes, puis les locataires. Placez les flavours à l’échelle du locataire plus haut dans la liste Flavours lorsqu’ils doivent primer sur les flavours de catégorie dans les pages de catégorie.';
+$string['flavourapplytotenants'] = 'Appliquer aux locataires';
+$string['flavourapplytotenants_help'] = 'Sur Oui, ce flavour peut correspondre tant que l’un des locataires MuTMS sélectionnés est le locataire actif (changement de session, locataire forcé ou membre du locataire). Nécessite la compatibilité MuTMS d’Everon activée.';
+$string['flavourtenants'] = 'Locataires';
+$string['flavourtenants_help'] = 'Locataires MuTMS auxquels ce flavour s’applique lorsque Appliquer aux locataires est sur Oui.';
+$string['flavourtenantsneedcompat'] = 'La compatibilité MuTMS d’Everon est désactivée. La correspondance des flavours de locataire reste inactive tant que vous ne l’activez pas plus haut dans cet onglet MuTMS.';
+$string['flavourtenantsneedmutenancy'] = 'La multi-location MuTMS (tool_mutenancy) n’est pas active sur ce site.';
+$string['flavourtenantsnone'] = 'Il n’existe encore aucun flavour Boost Union. Créez un flavour sous Boost Union → Flavours, puis revenez ici pour l’associer à des locataires.';
+$string['flavourtenantstenantsnone'] = 'Aucun locataire MuTMS actif n’a été trouvé.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Les flavours Boost Union appellent les callbacks du thème enfant, et Everon les implémente.';
+$string['checkflavourhookok_details'] = 'Les flavours associés à un locataire s’appliquent via theme_boost_union_everon_extend_flavour_cache_key et theme_boost_union_everon_flavour_applies. Everon ne réécrit pas flavourslib.php.';
+$string['checkflavourhookmissing'] = 'flavourslib.php de Boost Union n’appelle pas les callbacks de flavour du thème enfant.';
+$string['checkflavourhookmissing_details'] = 'Appliquez une fois theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch à theme/boost_union/flavours/flavourslib.php depuis la racine public de Moodle, puis purgez les caches. N’appliquez pas le correctif retiré patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'flavourslib.php de Boost Union contient encore le hook local Everon retiré.';
+$string['checkflavourhooklegacy_details'] = 'Remplacez le bloc spécifique à Everon par patches/upstream/boost-union-flavour-callbacks.patch. Ne conservez pas les deux. Everon ne réécrira pas le fichier.';
+$string['checkflavourhookmissingbu'] = 'flavourslib.php de Boost Union est introuvable.';
+$string['checkflavourhookmissingbu_details'] = 'Installez theme_boost_union avant que les flavours de locataire MuTMS d’Everon puissent s’appliquer.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Le thème Everon ne stocke aucune donnée personnelle sur aucun utilisateur. Les préférences d’Accessibilité et du mode Focus sont stockées uniquement dans le navigateur. Les liens Launch Pad, la disposition Mes cours, les statistiques Mes cours, la disposition du Tableau de bord et la barre compacte sont des réglages d’administration du site.';

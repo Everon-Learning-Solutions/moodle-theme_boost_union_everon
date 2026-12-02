@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'Barrierefreiheits-Symbolleiste';
 $string['accessibilityheading_desc'] = 'Navigationsleisten-Hilfsmittel, mit dem jede Person Inhalt, Farbe und Assistenzwerkzeuge anpassen kann. Einstellungen werden im Browser (localStorage) gespeichert, nicht in den Moodle-Nutzereinstellungen.';
 $string['enableaccessibilitytool'] = 'Barrierefreiheits-Symbolleiste aktivieren';
 $string['enableaccessibilitytool_desc'] = 'Barrierefreiheits-Symbol in der oberen Navigationsleiste (neben Benachrichtigungen/Nachrichten) anzeigen und die Symbolleiste laden. Standard: Ja.';
+$string['activityiconfiltersheading'] = 'Aktivitäts-Symbole';
+$string['activityiconfiltersheading_desc'] = 'Zweckfarbfilter für Safari (SVG-defs der Seite) und helle Monologo-Filter im dunklen Boost-Modus. Markensymbole bleiben ungefiltert; aimassign-Monologos werden nicht eingefärbt.';
+$string['enableactivityiconfilters'] = 'Filter für Aktivitäts-Symbole';
+$string['enableactivityiconfilters_desc'] = 'Wenn aktiviert, werden Zweckfarbfilter für Safari für Core-Monologos und Dateisymbole geladen und helle/weiße Monologo-Filter im dunklen Boost-Modus (`data-bs-theme="dark"`) erzwungen. Standard: Ja.';
 $string['accessibilitymenu'] = 'Barrierefreiheitsoptionen';
 $string['a11ycontentadjustments'] = 'Inhaltsanpassungen';
 $string['a11ycoloradjustments'] = 'Farbanpassungen';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'Nutzermenü-Kacheln';
 $string['usermenuheading_desc'] = 'Gestaltet das Profil-Nutzermenü als Launch-Pad-ähnliches Kachelraster um (gleiche Boost-Ziele). Das Panel-Chrome entspricht bereits Barrierefreiheit / Launch Pad. Deaktivieren, um die vertikale Linkliste beizubehalten.';
 $string['enableusermenutiles'] = 'Nutzermenü-Kacheln aktivieren';
 $string['enableusermenutiles_desc'] = 'Profil-Nutzermenüeinträge als 3-Spalten-Kachelraster mit Font-Awesome-Symbolen anzeigen. Standard: Ja. Auf Nein setzen für die vertikale Liste.';
+$string['usermenumenu'] = 'Nutzermenü';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'Navigationsleiste';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'Optionales Dashboard-Kartenraster- und Block
 $string['enabledashboardlayout'] = 'Dashboard-Layout aktivieren';
 $string['enabledashboardlayout_desc'] = 'Wendet dasselbe Kursübersicht-Karten-Chrome wie bei Meine Kurse auf dem Dashboard an (1–3 Spalten bei Standardbreite, 4 Spalten im Fokusmodus). Vereinheitlicht außerdem Timeline-/Kalender-/Bevorstehend-Blockflächen und mildert leere Zustände ab. Standard: Ja. Aktivieren Sie Boost Union Outside (rechts) separat für die rechte Spalte.';
 $string['dashboardsurfacesnote'] = 'Wenn das Dashboard-Layout aktiviert ist, wendet Everon auch gemeinsame Blockflächen-Token (weicher Rand, Radius, Schatten) und ruhigere leere Zustände für Timeline / Bevorstehend an, damit unterstützende Blöcke zu den Kurskarten passen.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'MuTMS-Kompatibilität';
+$string['mutmsheading_desc'] = 'Optionale Brücke, damit Everon mit der MuTMS-Plugin-Suite auf dieser Website zusammenarbeitet (Programme, Zertifizierungen, Katalog, eigene Startseiten, Erscheinungsbild der Mehrmandantenfähigkeit und zugehörige Werkzeuge). Bevorzugt werden Theme-CSS und gespiegelte Einstellungen — der MuTMS-Plugin-Code wird nicht geforkt.';
+$string['enablemutmscompatibility'] = 'MuTMS-Kompatibilität aktivieren';
+$string['enablemutmscompatibility_desc'] = 'Bei Ja: (1) MuTMS-Oberflächen-CSS unter den Farbmodi von Everon / Boost laden; (2) eigene Startseiten (tool_muhome) aus dem Dashboard-Layout heraushalten; (3) das Boost-Erscheinungsbild des Mandanten (Markenfarbe, SCSS, Website- und Login-Hintergründe) nach Everon spiegeln und die Theme-CSS-Caches je Mandant leeren; (4) Boost-Union-Flavours auf MuTMS-Mandanten anwenden (Zuordnung weiter unten auf diesem MuTMS-Tab) und einen schmalen MuTMS-Logo-/Favicon-Fallback nutzen, wenn kein Flavour-Logo gewinnt — auch auf der Login-Seite für Gäste, wenn forcelogin Flavour-Look-Dateien umleiten würde. Standard: Nein. Erst einschalten, nachdem die MuTMS-Plugins installiert sind.';
+$string['flavourtenantspage'] = 'Mandanten-Flavours';
+$string['flavourtenantsheading'] = 'Flavours auf MuTMS-Mandanten anwenden';
+$string['flavourtenantsheading_desc'] = 'Ordnen Sie hier Boost-Union-Flavours MuTMS-Mandanten zu. Die Zuordnung ist nur aktiv, solange die MuTMS-Kompatibilität an ist.';
+$string['flavourtenantsmap'] = 'Zuordnung von Flavour zu Mandant';
+$string['flavourtenantsmap_desc'] = 'Wählen Sie für jedes Flavour „Auf Mandanten anwenden“ und die MuTMS-Mandanten, auf die es passen soll.';
+$string['flavourtenantssettingalert'] = 'Look-Bestandteile eines Flavour (Logos, Favicon, SCSS und zugehörige Steuerelemente) werden in den Boost-Union-Flavours konfiguriert.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Boost-Union-Flavours enthalten die Look-Bestandteile, die einen Kontext branden (Logos, Favicon, SCSS und zugehörige Steuerelemente). Auf diesem MuTMS-Tab wählen Sie nur, auf welche MuTMS-Mandanten jedes Flavour angewendet wird. Klicken Sie auf das Symbol „Manage flavours“, um die Flavour-Übersicht von Boost Union zu öffnen und ein Flavour anzulegen oder zu bearbeiten.';
+$string['flavourtenantsmapinvalid'] = 'Die Zuordnung von Flavour zu Mandant konnte nicht gespeichert werden, weil die übermittelten Daten ungültig waren.';
+$string['flavourtenantsintro'] = 'Legen Sie für jedes Boost-Union-Flavour fest, ob es gilt, wenn ein MuTMS-Mandant aktiv ist. Die Zuordnung verwendet dieselbe Flavour-Sortierung wie Kursbereiche und Kohorten (der erste Treffer gewinnt). Innerhalb eines Flavour werden zuerst Kursbereiche, dann Kohorten, dann Mandanten geprüft. Setzen Sie mandantenweite Flavours in der Liste Flavours weiter nach oben, wenn sie auf Kursbereichsseiten Vorrang vor Kursbereichs-Flavours haben sollen.';
+$string['flavourapplytotenants'] = 'Auf Mandanten anwenden';
+$string['flavourapplytotenants_help'] = 'Bei Ja kann dieses Flavour passen, während einer der ausgewählten MuTMS-Mandanten der aktive Mandant ist (Sitzungswechsel, erzwungener Mandant oder Mandantenmitglied). Erfordert, dass die MuTMS-Kompatibilität von Everon an ist.';
+$string['flavourtenants'] = 'Mandanten';
+$string['flavourtenants_help'] = 'MuTMS-Mandanten, auf die dieses Flavour angewendet wird, wenn „Auf Mandanten anwenden“ auf Ja steht.';
+$string['flavourtenantsneedcompat'] = 'Die MuTMS-Kompatibilität von Everon ist aus. Die Mandanten-Flavour-Zuordnung bleibt inaktiv, bis Sie sie oben auf diesem MuTMS-Tab aktivieren.';
+$string['flavourtenantsneedmutenancy'] = 'MuTMS-Mehrmandantenfähigkeit (tool_mutenancy) ist auf dieser Website nicht aktiv.';
+$string['flavourtenantsnone'] = 'Es gibt noch keine Boost-Union-Flavours. Legen Sie unter Boost Union → Flavours ein Flavour an und kehren Sie dann hierher zurück, um es Mandanten zuzuordnen.';
+$string['flavourtenantstenantsnone'] = 'Es wurden keine aktiven MuTMS-Mandanten gefunden.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Boost-Union-Flavours rufen Callbacks des Unterthemas auf, und Everon implementiert sie.';
+$string['checkflavourhookok_details'] = 'Mandantenzugeordnete Flavours werden über theme_boost_union_everon_extend_flavour_cache_key und theme_boost_union_everon_flavour_applies angewendet. Everon schreibt flavourslib.php nicht um.';
+$string['checkflavourhookmissing'] = 'flavourslib.php von Boost Union ruft die Flavour-Callbacks des Unterthemas nicht auf.';
+$string['checkflavourhookmissing_details'] = 'Wenden Sie theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch einmal vom Moodle-public-Verzeichnis auf theme/boost_union/flavours/flavourslib.php an und leeren Sie danach die Caches. Wenden Sie den zurückgezogenen Patch patches/boost_union-flavour-tenant-hook.patch nicht an.';
+$string['checkflavourhooklegacy'] = 'flavourslib.php von Boost Union enthält noch den zurückgezogenen lokalen Everon-Hook.';
+$string['checkflavourhooklegacy_details'] = 'Ersetzen Sie den Everon-spezifischen Block durch patches/upstream/boost-union-flavour-callbacks.patch. Behalten Sie nicht beides. Everon schreibt die Datei nicht um.';
+$string['checkflavourhookmissingbu'] = 'flavourslib.php von Boost Union wurde nicht gefunden.';
+$string['checkflavourhookmissingbu_details'] = 'Installieren Sie theme_boost_union, bevor MuTMS-Mandanten-Flavours von Everon angewendet werden können.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Das Everon-Theme speichert keine personenbezogenen Daten über Nutzerinnen und Nutzer. Einstellungen für Barrierefreiheit und Fokusmodus werden nur im Browser gespeichert. Launch-Pad-Links, Mein-Kurse-Layout, Mein-Kurse-Statistiken, Dashboard-Layout und kompakte Navigationsleiste sind seitenweite Admin-Einstellungen.';

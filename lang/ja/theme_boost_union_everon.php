@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'アクセシビリティツールバー';
 $string['accessibilityheading_desc'] = '各ユーザーがコンテンツ、色、支援ツールを調整できるナビバーユーティリティです。設定はブラウザ（localStorage）に保存され、Moodle のユーザー設定には保存されません。';
 $string['enableaccessibilitytool'] = 'アクセシビリティツールバーを有効にする';
 $string['enableaccessibilitytool_desc'] = '上部ナビバー（通知／メッセージの隣）にアクセシビリティアイコンを表示し、ツールバーを読み込みます。デフォルト: はい。';
+$string['activityiconfiltersheading'] = '活動アイコン';
+$string['activityiconfiltersheading_desc'] = 'Safari 向けの用途別カラーフィルタ（ページ内の SVG defs）と、Boost ダークモード用の明るい monologo フィルタです。ブランドアイコンはフィルタしません。aimassign の monologo は着色対象外です。';
+$string['enableactivityiconfilters'] = '活動アイコンフィルタ';
+$string['enableactivityiconfilters_desc'] = '有効にすると、コアの monologo とファイルアイコンに Safari 向け用途別カラーフィルタを読み込み、Boost ダークモード（`data-bs-theme="dark"`）では明るい／白の monologo フィルタを強制します。デフォルト: はい。';
 $string['accessibilitymenu'] = 'アクセシビリティオプション';
 $string['a11ycontentadjustments'] = 'コンテンツ調整';
 $string['a11ycoloradjustments'] = '色の調整';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'ユーザメニュータイル';
 $string['usermenuheading_desc'] = 'プロフィールのユーザメニューを Launch Pad 風のタイルグリッドに再スタイルします（同じ Boost の遷移先）。パネルの外観はすでにアクセシビリティ／Launch Pad と一致しています。オフにすると縦のリンク一覧のままになります。';
 $string['enableusermenutiles'] = 'ユーザメニュータイルを有効にする';
 $string['enableusermenutiles_desc'] = 'プロフィールのユーザメニュー項目を Font Awesome アイコン付きの 3 列タイルグリッドとして表示します。デフォルト: はい。縦一覧にする場合は「いいえ」に設定してください。';
+$string['usermenumenu'] = 'ユーザメニュー';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'ナビバー';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = '/my/ 上のオプションのダッシュボ
 $string['enabledashboardlayout'] = 'ダッシュボードレイアウトを有効にする';
 $string['enabledashboardlayout_desc'] = 'ダッシュボードにマイコースと同じコース概要カードの外観を適用します（デフォルト幅では 1〜3 列、フォーカスモードでは 4 列）。また、タイムライン／カレンダー／今後のブロック表面を統一し、空の状態を穏やかに揃えます。デフォルト: はい。右列には Boost Union Outside（右）を別途有効にしてください。';
 $string['dashboardsurfacesnote'] = 'ダッシュボードレイアウトが有効な場合、Everon は共有ブロック表面トークン（ソフトな境界線、半径、影）と、より落ち着いたタイムライン／今後の空状態スタイルも適用し、補助ブロックがコースカードと揃うようにします。';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'MuTMS 互換';
+$string['mutmsheading_desc'] = 'このサイトの MuTMS プラグイン一式（プログラム、認定、カタログ、カスタムホーム、マルチテナントの外観、関連ツール）と Everon を協調させる任意のブリッジです。テーマ CSS と設定のミラーを優先し、MuTMS プラグインのコードはフォークしません。';
+$string['enablemutmscompatibility'] = 'MuTMS 互換を有効にする';
+$string['enablemutmscompatibility_desc'] = 'はいにすると、（1）Everon／Boost のカラーモードで MuTMS 表面 CSS を読み込み、（2）カスタムホーム（tool_muhome）をダッシュボードレイアウトの外観から外し、（3）テナントの Boost 外観（ブランド色、SCSS、サイトとログインの背景）を Everon にミラーしてテナントごとのテーマ CSS キャッシュを破棄し、（4）Boost Union の Flavour を MuTMS テナントに適用できるようにします（この MuTMS タブの下で対応付け）。Flavour のロゴが勝たない場合は細い MuTMS ロゴ／ファビコンを代替に使います。forcelogin により Flavour の Look ファイルがリダイレクトされるゲストのログインページも含みます。デフォルト: いいえ。MuTMS プラグインのインストール後にオンにしてください。';
+$string['flavourtenantspage'] = 'テナント Flavour';
+$string['flavourtenantsheading'] = 'Flavour を MuTMS テナントに適用する';
+$string['flavourtenantsheading_desc'] = 'ここで Boost Union の Flavour を MuTMS テナントに対応付けます。照合が有効なのは MuTMS 互換がオンの間だけです。';
+$string['flavourtenantsmap'] = 'Flavour とテナントの対応';
+$string['flavourtenantsmap_desc'] = '各 Flavour で「テナントに適用」を選び、照合する MuTMS テナントを選択します。';
+$string['flavourtenantssettingalert'] = 'Flavour の Look 素材（ロゴ、ファビコン、SCSS、関連コントロール）は Boost Union の Flavour 内で設定します。';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Boost Union の Flavour は、文脈にブランドを付ける Look 素材（ロゴ、ファビコン、SCSS、関連コントロール）を保持します。この MuTMS タブでは、各 Flavour をどの MuTMS テナントに適用するかだけを選びます。「Manage flavours」アイコンをクリックすると Boost Union の Flavour 概要が開き、Flavour を作成または編集できます。';
+$string['flavourtenantsmapinvalid'] = '送信データが無効なため、Flavour とテナントの対応を保存できませんでした。';
+$string['flavourtenantsintro'] = '各 Boost Union Flavour について、MuTMS テナントがアクティブなときに適用するかを選びます。照合はカテゴリおよびコーホートと同じ Flavour の並び順を使います（最初の一致が優先）。1 つの Flavour 内では、カテゴリ、コーホート、テナントの順に確認します。カテゴリページでカテゴリ Flavour よりテナント全体の Flavour を優先したい場合は、Flavours 一覧でより上に置いてください。';
+$string['flavourapplytotenants'] = 'テナントに適用';
+$string['flavourapplytotenants_help'] = 'はいのとき、選択した MuTMS テナントのいずれかがアクティブテナント（セッション切替、強制テナント、またはテナントメンバー）である間、この Flavour は照合できます。Everon の MuTMS 互換がオンである必要があります。';
+$string['flavourtenants'] = 'テナント';
+$string['flavourtenants_help'] = '「テナントに適用」がはいのときに、この Flavour を適用する MuTMS テナントです。';
+$string['flavourtenantsneedcompat'] = 'Everon の MuTMS 互換はオフです。この MuTMS タブの上で有効にするまで、テナント Flavour の照合は無効のままです。';
+$string['flavourtenantsneedmutenancy'] = 'このサイトでは MuTMS マルチテナント（tool_mutenancy）が有効ではありません。';
+$string['flavourtenantsnone'] = 'Boost Union の Flavour はまだありません。Boost Union → Flavours で Flavour を作成してから、ここに戻ってテナントに対応付けてください。';
+$string['flavourtenantstenantsnone'] = 'アクティブな MuTMS テナントは見つかりませんでした。';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Boost Union の Flavour は子テーマのコールバックを呼び出し、Everon はそれを実装しています。';
+$string['checkflavourhookok_details'] = 'テナントに対応付けた Flavour は theme_boost_union_everon_extend_flavour_cache_key と theme_boost_union_everon_flavour_applies を通じて適用されます。Everon は flavourslib.php を書き換えません。';
+$string['checkflavourhookmissing'] = 'Boost Union の flavourslib.php は子テーマの Flavour コールバックを呼び出していません。';
+$string['checkflavourhookmissing_details'] = 'Moodle の public ルートから、theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch を theme/boost_union/flavours/flavourslib.php に一度だけ適用し、キャッシュを破棄してください。退役した patches/boost_union-flavour-tenant-hook.patch は適用しないでください。';
+$string['checkflavourhooklegacy'] = 'Boost Union の flavourslib.php には、退役した Everon ローカルフックがまだ含まれています。';
+$string['checkflavourhooklegacy_details'] = 'Everon 専用のブロックを patches/upstream/boost-union-flavour-callbacks.patch に置き換えてください。両方を残さないでください。Everon はこのファイルを書き換えません。';
+$string['checkflavourhookmissingbu'] = 'Boost Union の flavourslib.php が見つかりませんでした。';
+$string['checkflavourhookmissingbu_details'] = 'Everon の MuTMS テナント Flavour を適用する前に、theme_boost_union をインストールしてください。';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Everon テーマはユーザーに関する個人データを一切保存しません。アクセシビリティとフォーカスモードの設定はブラウザにのみ保存されます。Launch Pad リンク、マイコースレイアウト、マイコース統計、ダッシュボードレイアウト、コンパクトナビバーはサイト全体の管理設定です。';

@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'Bilah alat aksesibilitas';
 $string['accessibilityheading_desc'] = 'Utilitas bilah navigasi yang memungkinkan setiap pengguna menyesuaikan konten, warna, dan alat bantu. Preferensi disimpan di peramban (localStorage), bukan di preferensi pengguna Moodle.';
 $string['enableaccessibilitytool'] = 'Aktifkan bilah alat aksesibilitas';
 $string['enableaccessibilitytool_desc'] = 'Tampilkan ikon aksesibilitas di bilah navigasi atas (di samping notifikasi/pesan) dan muat bilah alat. Default: Ya.';
+$string['activityiconfiltersheading'] = 'Ikon aktivitas';
+$string['activityiconfiltersheading_desc'] = 'Filter warna sesuai tujuan untuk Safari (SVG defs halaman) dan filter monologo terang pada mode gelap Boost. Ikon bermerek tetap tanpa filter; monologo aimassign dikecualikan dari pewarnaan.';
+$string['enableactivityiconfilters'] = 'Filter ikon aktivitas';
+$string['enableactivityiconfilters_desc'] = 'Saat diaktifkan, memuat filter warna sesuai tujuan untuk Safari pada monologo inti dan ikon berkas, serta memaksa filter monologo terang/putih pada mode gelap Boost (`data-bs-theme="dark"`). Default: Ya.';
 $string['accessibilitymenu'] = 'Opsi aksesibilitas';
 $string['a11ycontentadjustments'] = 'Penyesuaian konten';
 $string['a11ycoloradjustments'] = 'Penyesuaian warna';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'Ubin menu pengguna';
 $string['usermenuheading_desc'] = 'Menata ulang menu profil sebagai kisi ubin bergaya Launch Pad (tujuan Boost yang sama). Krom panel sudah cocok dengan Aksesibilitas / Launch Pad. Matikan untuk mempertahankan daftar tautan vertikal.';
 $string['enableusermenutiles'] = 'Aktifkan ubin menu pengguna';
 $string['enableusermenutiles_desc'] = 'Tampilkan item menu profil sebagai kisi ubin 3 kolom dengan ikon Font Awesome. Default: Ya. Setel ke Tidak untuk daftar vertikal.';
+$string['usermenumenu'] = 'Menu pengguna';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'Bilah navigasi';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'Tampilan kisi kartu Dasbor dan permukaan blo
 $string['enabledashboardlayout'] = 'Aktifkan tata letak Dasbor';
 $string['enabledashboardlayout_desc'] = 'Menerapkan krom kartu Ikhtisar kursus yang sama seperti Kursus Saya di Dasbor (1–3 kolom pada lebar default, melebar menjadi 4 kolom di Mode Fokus). Juga menyatukan permukaan blok Timeline / Calendar / Upcoming dan memperlembut keadaan kosong agar cocok. Default: Ya. Aktifkan Boost Union Outside (kanan) secara terpisah untuk kolom kanan.';
 $string['dashboardsurfacesnote'] = 'Saat tata letak Dasbor diaktifkan, Everon juga menerapkan token permukaan blok bersama (batas lembut, radius, bayangan) dan gaya keadaan kosong Timeline / Upcoming yang lebih tenang agar blok pendukung cocok dengan kartu kursus.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'Kompatibilitas MuTMS';
+$string['mutmsheading_desc'] = 'Jembatan opsional agar Everon bekerja dengan rangkaian plugin MuTMS di situs ini (program, sertifikasi, katalog, beranda kustom, tampilan multipenyewa, dan alat terkait). Utamakan CSS tema dan pencerminan pengaturan — kode plugin MuTMS tidak di-fork.';
+$string['enablemutmscompatibility'] = 'Aktifkan kompatibilitas MuTMS';
+$string['enablemutmscompatibility_desc'] = 'Saat Ya: (1) muat CSS permukaan MuTMS di bawah mode warna Everon / Boost; (2) jauhkan beranda kustom (tool_muhome) dari kulit tata letak Dasbor; (3) cerminkan tampilan Boost penyewa (warna merek, SCSS, latar situs dan masuk) ke Everon dan bersihkan cache CSS tema per penyewa; (4) izinkan flavour Boost Union diterapkan pada penyewa MuTMS (petakan di bawah pada tab MuTMS ini) dan gunakan cadangan logo/favicon MuTMS yang tipis bila tidak ada logo flavour yang menang — termasuk halaman masuk tamu saat forcelogin akan mengalihkan berkas Look flavour. Default: Tidak. Nyalakan setelah plugin MuTMS terpasang.';
+$string['flavourtenantspage'] = 'Flavour penyewa';
+$string['flavourtenantsheading'] = 'Terapkan flavour ke penyewa MuTMS';
+$string['flavourtenantsheading_desc'] = 'Petakan flavour Boost Union ke penyewa MuTMS di sini. Pencocokan hanya aktif selama kompatibilitas MuTMS menyala.';
+$string['flavourtenantsmap'] = 'Pemetaan flavour ke penyewa';
+$string['flavourtenantsmap_desc'] = 'Untuk setiap flavour, pilih Terapkan ke penyewa dan pilih penyewa MuTMS yang harus cocok.';
+$string['flavourtenantssettingalert'] = 'Aset Look flavour (logo, favicon, SCSS, dan kontrol terkait) dikonfigurasi di dalam flavour Boost Union.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Flavour Boost Union menyimpan aset Look yang memberi merek pada suatu konteks (logo, favicon, SCSS, dan kontrol terkait). Pada tab MuTMS ini Anda hanya memilih penyewa MuTMS yang tiap flavour terapkan. Klik ikon «Manage flavours» untuk membuka ringkasan flavour Boost Union lalu membuat atau menyunting flavour.';
+$string['flavourtenantsmapinvalid'] = 'Pemetaan flavour ke penyewa tidak dapat disimpan karena data yang dikirim tidak valid.';
+$string['flavourtenantsintro'] = 'Untuk setiap flavour Boost Union, pilih apakah flavour itu berlaku saat penyewa MuTMS aktif. Pencocokan memakai urutan flavour yang sama seperti kategori dan kohort (kecocokan pertama yang menang). Dalam satu flavour, kategori diperiksa lebih dulu, lalu kohort, lalu penyewa. Letakkan flavour seluruh penyewa lebih tinggi di daftar Flavours bila harus mengalahkan flavour kategori di halaman kategori.';
+$string['flavourapplytotenants'] = 'Terapkan ke penyewa';
+$string['flavourapplytotenants_help'] = 'Saat Ya, flavour ini dapat cocok selama salah satu penyewa MuTMS yang dipilih adalah penyewa aktif (alih sesi, penyewa paksa, atau anggota penyewa). Memerlukan kompatibilitas MuTMS Everon menyala.';
+$string['flavourtenants'] = 'Penyewa';
+$string['flavourtenants_help'] = 'Penyewa MuTMS yang flavour ini terapkan saat Terapkan ke penyewa adalah Ya.';
+$string['flavourtenantsneedcompat'] = 'Kompatibilitas MuTMS Everon mati. Pencocokan flavour penyewa tetap nonaktif sampai Anda mengaktifkannya di atas pada tab MuTMS ini.';
+$string['flavourtenantsneedmutenancy'] = 'Multipenyewa MuTMS (tool_mutenancy) tidak aktif di situs ini.';
+$string['flavourtenantsnone'] = 'Belum ada flavour Boost Union. Buat flavour di Boost Union → Flavours, lalu kembali ke sini untuk memetakannya ke penyewa.';
+$string['flavourtenantstenantsnone'] = 'Tidak ada penyewa MuTMS aktif yang ditemukan.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Flavour Boost Union memanggil callback tema anak, dan Everon mengimplementasikannya.';
+$string['checkflavourhookok_details'] = 'Flavour yang dipetakan ke penyewa diterapkan melalui theme_boost_union_everon_extend_flavour_cache_key dan theme_boost_union_everon_flavour_applies. Everon tidak menulis ulang flavourslib.php.';
+$string['checkflavourhookmissing'] = 'flavourslib.php Boost Union tidak memanggil callback flavour tema anak.';
+$string['checkflavourhookmissing_details'] = 'Terapkan sekali theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch ke theme/boost_union/flavours/flavourslib.php dari akar public Moodle, lalu bersihkan cache. Jangan terapkan patch yang sudah ditarik patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'flavourslib.php Boost Union masih berisi hook lokal Everon yang sudah ditarik.';
+$string['checkflavourhooklegacy_details'] = 'Ganti blok khusus Everon dengan patches/upstream/boost-union-flavour-callbacks.patch. Jangan simpan keduanya. Everon tidak akan menulis ulang berkas itu.';
+$string['checkflavourhookmissingbu'] = 'flavourslib.php Boost Union tidak ditemukan.';
+$string['checkflavourhookmissingbu_details'] = 'Pasang theme_boost_union sebelum flavour penyewa MuTMS Everon dapat diterapkan.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Tema Everon tidak menyimpan data pribadi apa pun tentang pengguna mana pun. Preferensi Aksesibilitas dan Mode Fokus hanya disimpan di peramban. Tautan Launch Pad, tata letak Kursus Saya, statistik Kursus Saya, tata letak Dasbor, dan bilah navigasi ringkas adalah pengaturan admin di seluruh situs.';

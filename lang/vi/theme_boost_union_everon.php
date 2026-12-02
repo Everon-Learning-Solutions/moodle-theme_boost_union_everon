@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'Thanh công cụ trợ năng';
 $string['accessibilityheading_desc'] = 'Tiện ích thanh điều hướng cho phép mỗi người dùng điều chỉnh nội dung, màu sắc và công cụ hỗ trợ. Tùy chọn được lưu trong trình duyệt (localStorage), không phải trong tùy chọn người dùng Moodle.';
 $string['enableaccessibilitytool'] = 'Bật thanh công cụ trợ năng';
 $string['enableaccessibilitytool_desc'] = 'Hiển thị biểu tượng trợ năng trên thanh điều hướng trên cùng (bên cạnh thông báo/tin nhắn) và tải thanh công cụ. Mặc định: Có.';
+$string['activityiconfiltersheading'] = 'Biểu tượng hoạt động';
+$string['activityiconfiltersheading_desc'] = 'Bộ lọc màu theo mục đích cho Safari (SVG defs trên trang) và bộ lọc monologo sáng trong chế độ tối của Boost. Biểu tượng thương hiệu không bị lọc; monologo aimassign không được nhuộm màu.';
+$string['enableactivityiconfilters'] = 'Bộ lọc biểu tượng hoạt động';
+$string['enableactivityiconfilters_desc'] = 'Khi bật, tải bộ lọc màu theo mục đích cho Safari đối với monologo lõi và biểu tượng tệp, đồng thời buộc bộ lọc monologo sáng/trắng trong chế độ tối của Boost (`data-bs-theme="dark"`). Mặc định: Có.';
 $string['accessibilitymenu'] = 'Tùy chọn trợ năng';
 $string['a11ycontentadjustments'] = 'Điều chỉnh nội dung';
 $string['a11ycoloradjustments'] = 'Điều chỉnh màu sắc';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'Ô menu người dùng';
 $string['usermenuheading_desc'] = 'Tạo kiểu lại menu hồ sơ thành lưới ô kiểu Launch Pad (cùng đích Boost). Giao diện bảng đã khớp Trợ năng / Launch Pad. Tắt để giữ danh sách liên kết dọc.';
 $string['enableusermenutiles'] = 'Bật ô menu người dùng';
 $string['enableusermenutiles_desc'] = 'Hiển thị mục menu hồ sơ dưới dạng lưới ô 3 cột với biểu tượng Font Awesome. Mặc định: Có. Đặt Không cho danh sách dọc.';
+$string['usermenumenu'] = 'Menu người dùng';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'Thanh điều hướng';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'Giao diện lưới thẻ Bảng điều khi
 $string['enabledashboardlayout'] = 'Bật bố cục Bảng điều khiển';
 $string['enabledashboardlayout_desc'] = 'Áp dụng cùng giao diện thẻ Tổng quan khóa học như Khóa học của tôi trên Bảng điều khiển (1–3 cột ở chiều rộng mặc định, mở rộng thành 4 cột trong Chế độ tập trung). Đồng thời thống nhất bề mặt khối Timeline / Calendar / Upcoming và làm dịu trạng thái trống cho khớp. Mặc định: Có. Bật Boost Union Outside (phải) riêng cho cột phải.';
 $string['dashboardsurfacesnote'] = 'Khi bật bố cục Bảng điều khiển, Everon cũng áp dụng token bề mặt khối dùng chung (viền mềm, bo góc, đổ bóng) và kiểu trạng thái trống Timeline / Upcoming dịu hơn để các khối hỗ trợ khớp thẻ khóa học.';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'Tương thích MuTMS';
+$string['mutmsheading_desc'] = 'Cầu nối tùy chọn để Everon hoạt động với bộ plugin MuTMS trên trang này (chương trình, chứng nhận, danh mục, trang chủ tùy chỉnh, giao diện đa tenant và công cụ liên quan). Ưu tiên CSS giao diện và phản chiếu cài đặt — không rẽ nhánh mã plugin MuTMS.';
+$string['enablemutmscompatibility'] = 'Bật tương thích MuTMS';
+$string['enablemutmscompatibility_desc'] = 'Khi Có: (1) tải CSS bề mặt MuTMS theo chế độ màu Everon / Boost; (2) giữ trang chủ tùy chỉnh (tool_muhome) ngoài lớp bố cục Bảng điều khiển; (3) phản chiếu giao diện Boost của tenant (màu thương hiệu, SCSS, nền trang và nền đăng nhập) vào Everon và xóa bộ nhớ đệm CSS giao diện theo từng tenant; (4) cho phép flavour Boost Union áp dụng cho tenant MuTMS (ánh xạ bên dưới trên tab MuTMS này) và dùng logo/favicon MuTMS gọn làm dự phòng khi không có logo flavour nào thắng — kể cả trang đăng nhập của khách khi forcelogin sẽ chuyển hướng tệp Look của flavour. Mặc định: Không. Bật sau khi đã cài plugin MuTMS.';
+$string['flavourtenantspage'] = 'Flavour theo tenant';
+$string['flavourtenantsheading'] = 'Áp dụng flavour cho tenant MuTMS';
+$string['flavourtenantsheading_desc'] = 'Ánh xạ flavour Boost Union tới tenant MuTMS tại đây. Việc khớp chỉ hoạt động khi tương thích MuTMS đang bật.';
+$string['flavourtenantsmap'] = 'Ánh xạ flavour sang tenant';
+$string['flavourtenantsmap_desc'] = 'Với mỗi flavour, chọn Áp dụng cho tenant và chọn tenant MuTMS mà flavour đó cần khớp.';
+$string['flavourtenantssettingalert'] = 'Tài nguyên Look của flavour (logo, favicon, SCSS và điều khiển liên quan) được cấu hình trong flavour Boost Union.';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Flavour Boost Union giữ tài nguyên Look dùng để tạo thương hiệu cho một ngữ cảnh (logo, favicon, SCSS và điều khiển liên quan). Trên tab MuTMS này bạn chỉ chọn flavour áp dụng cho tenant MuTMS nào. Nhấp biểu tượng «Manage flavours» để mở tổng quan flavour Boost Union rồi tạo hoặc sửa flavour.';
+$string['flavourtenantsmapinvalid'] = 'Không lưu được ánh xạ flavour sang tenant vì dữ liệu gửi lên không hợp lệ.';
+$string['flavourtenantsintro'] = 'Với mỗi flavour Boost Union, chọn flavour có áp dụng khi một tenant MuTMS đang hoạt động hay không. Việc khớp dùng cùng thứ tự sắp xếp flavour như danh mục và cohort (kết quả khớp đầu tiên thắng). Trong một flavour, danh mục được kiểm tra trước, rồi cohort, rồi tenant. Đặt flavour toàn tenant cao hơn trong danh sách Flavours khi chúng cần thắng flavour theo danh mục trên trang danh mục.';
+$string['flavourapplytotenants'] = 'Áp dụng cho tenant';
+$string['flavourapplytotenants_help'] = 'Khi Có, flavour này có thể khớp khi một trong các tenant MuTMS đã chọn là tenant đang hoạt động (đổi phiên, tenant bắt buộc hoặc thành viên tenant). Cần bật tương thích MuTMS của Everon.';
+$string['flavourtenants'] = 'Tenant';
+$string['flavourtenants_help'] = 'Các tenant MuTMS mà flavour này áp dụng khi Áp dụng cho tenant là Có.';
+$string['flavourtenantsneedcompat'] = 'Tương thích MuTMS của Everon đang tắt. Khớp flavour theo tenant vẫn không hoạt động cho đến khi bạn bật ở phía trên tab MuTMS này.';
+$string['flavourtenantsneedmutenancy'] = 'Đa tenant MuTMS (tool_mutenancy) không hoạt động trên trang này.';
+$string['flavourtenantsnone'] = 'Chưa có flavour Boost Union. Hãy tạo flavour trong Boost Union → Flavours, rồi quay lại đây để ánh xạ tới tenant.';
+$string['flavourtenantstenantsnone'] = 'Không tìm thấy tenant MuTMS đang hoạt động.';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Flavour Boost Union gọi callback của giao diện con, và Everon triển khai các callback đó.';
+$string['checkflavourhookok_details'] = 'Flavour được ánh xạ theo tenant áp dụng qua theme_boost_union_everon_extend_flavour_cache_key và theme_boost_union_everon_flavour_applies. Everon không viết lại flavourslib.php.';
+$string['checkflavourhookmissing'] = 'flavourslib.php của Boost Union không gọi callback flavour của giao diện con.';
+$string['checkflavourhookmissing_details'] = 'Áp dụng một lần theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch vào theme/boost_union/flavours/flavourslib.php từ thư mục public của Moodle, rồi xóa bộ nhớ đệm. Đừng áp dụng bản vá đã ngừng dùng patches/boost_union-flavour-tenant-hook.patch.';
+$string['checkflavourhooklegacy'] = 'flavourslib.php của Boost Union vẫn còn hook cục bộ Everon đã ngừng dùng.';
+$string['checkflavourhooklegacy_details'] = 'Thay khối riêng của Everon bằng patches/upstream/boost-union-flavour-callbacks.patch. Đừng giữ cả hai. Everon sẽ không viết lại tệp.';
+$string['checkflavourhookmissingbu'] = 'Không tìm thấy flavourslib.php của Boost Union.';
+$string['checkflavourhookmissingbu_details'] = 'Hãy cài theme_boost_union trước khi flavour tenant MuTMS của Everon có thể áp dụng.';
 
 // Privacy API.
 $string['privacy:metadata'] = 'Giao diện Everon không lưu bất kỳ dữ liệu cá nhân nào về bất kỳ người dùng nào. Tùy chọn Trợ năng và Chế độ tập trung chỉ được lưu trong trình duyệt. Liên kết Launch Pad, bố cục Khóa học của tôi, thống kê Khóa học của tôi, bố cục Bảng điều khiển và thanh điều hướng gọn là cài đặt quản trị toàn trang.';

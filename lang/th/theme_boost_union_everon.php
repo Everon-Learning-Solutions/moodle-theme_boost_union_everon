@@ -58,6 +58,10 @@ $string['accessibilityheading'] = 'แถบเครื่องมือกา
 $string['accessibilityheading_desc'] = 'ยูทิลิตี้ในแถบนำทางที่ให้ผู้ใช้แต่ละคนปรับเนื้อหา สี และเครื่องมือช่วยเหลือ ค่ากำหนดถูกเก็บในเบราว์เซอร์ (localStorage) ไม่ใช่ในค่ากำหนดผู้ใช้ Moodle';
 $string['enableaccessibilitytool'] = 'เปิดใช้แถบเครื่องมือการเข้าถึง';
 $string['enableaccessibilitytool_desc'] = 'แสดงไอคอนการเข้าถึงในแถบนำทางด้านบน (ถัดจาก การแจ้งเตือน/ข้อความ) และโหลดแถบเครื่องมือ ค่าเริ่มต้น: ใช่';
+$string['activityiconfiltersheading'] = 'ไอคอนกิจกรรม';
+$string['activityiconfiltersheading_desc'] = 'ตัวกรองสีตามวัตถุประสงค์สำหรับ Safari (SVG defs ของหน้า) และตัวกรอง monologo สีอ่อนในโหมดมืดของ Boost ไอคอนแบรนด์จะไม่ถูกกรอง และ monologo ของ aimassign จะไม่ถูกย้อมสี';
+$string['enableactivityiconfilters'] = 'ตัวกรองไอคอนกิจกรรม';
+$string['enableactivityiconfilters_desc'] = 'เมื่อเปิดใช้ จะโหลดตัวกรองสีตามวัตถุประสงค์สำหรับ Safari ให้ monologo หลักและไอคอนไฟล์ และบังคับตัวกรอง monologo สีอ่อน/ขาวในโหมดมืดของ Boost (`data-bs-theme="dark"`) ค่าเริ่มต้น: ใช่';
 $string['accessibilitymenu'] = 'ตัวเลือกการเข้าถึง';
 $string['a11ycontentadjustments'] = 'การปรับเนื้อหา';
 $string['a11ycoloradjustments'] = 'การปรับสี';
@@ -163,6 +167,7 @@ $string['usermenuheading'] = 'ไทล์เมนูผู้ใช้';
 $string['usermenuheading_desc'] = 'ปรับสไตล์เมนูโปรไฟล์เป็นตารางไทล์แบบ Launch Pad (ปลายทาง Boost เดียวกัน) ลักษณะแผงตรงกับ การเข้าถึง / Launch Pad อยู่แล้ว ปิดเพื่อคงรายการลิงก์แนวตั้ง';
 $string['enableusermenutiles'] = 'เปิดใช้ไทล์เมนูผู้ใช้';
 $string['enableusermenutiles_desc'] = 'แสดงรายการเมนูโปรไฟล์เป็นตารางไทล์ 3 คอลัมน์พร้อมไอคอน Font Awesome ค่าเริ่มต้น: ใช่ ตั้งเป็น ไม่ สำหรับรายการแนวตั้ง';
+$string['usermenumenu'] = 'เมนูผู้ใช้';
 
 // Settings: Compact navbar tab.
 $string['navbartab'] = 'แถบนำทาง';
@@ -208,6 +213,40 @@ $string['dashboardheading_desc'] = 'สกินตารางการ์ด�
 $string['enabledashboardlayout'] = 'เปิดใช้เลย์เอาต์แดชบอร์ด';
 $string['enabledashboardlayout_desc'] = 'ใช้ลักษณะการ์ดภาพรวมหลักสูตรแบบเดียวกับหลักสูตรของฉันบนแดชบอร์ด (1–3 คอลัมน์ที่ความกว้างเริ่มต้น ขยายเป็น 4 คอลัมน์ในโหมดโฟกัส) รวมพื้นผิวบล็อก Timeline / Calendar / Upcoming และทำสถานะว่างให้อ่อนลงให้เข้ากัน ค่าเริ่มต้น: ใช่ เปิด Boost Union Outside (ขวา) แยกต่างหากสำหรับคอลัมน์ขวา';
 $string['dashboardsurfacesnote'] = 'เมื่อเปิดเลย์เอาต์แดชบอร์ด Everon จะใช้โทเค็นพื้นผิวบล็อกร่วมกันด้วย (ขอบนุ่ม รัศมี เงา) และสไตล์สถานะว่างของ Timeline / Upcoming ที่สงบขึ้น เพื่อให้บล็อกรองเข้ากับการ์ดหลักสูตร';
+
+// Settings: MuTMS tab.
+$string['mutmstab'] = 'MuTMS';
+$string['mutmsheading'] = 'ความเข้ากันได้กับ MuTMS';
+$string['mutmsheading_desc'] = 'สะพานทางเลือกเพื่อให้ Everon ทำงานร่วมกับชุดปลั๊กอิน MuTMS บนไซต์นี้ (โปรแกรม ใบรับรอง แคตตาล็อก หน้าแรกที่กำหนดเอง รูปลักษณ์หลายเทแนนท์ และเครื่องมือที่เกี่ยวข้อง) ควรใช้ CSS ของธีมและการสะท้อนค่ากำหนด — ไม่แยกโค้ดปลั๊กอิน MuTMS';
+$string['enablemutmscompatibility'] = 'เปิดใช้ความเข้ากันได้กับ MuTMS';
+$string['enablemutmscompatibility_desc'] = 'เมื่อเป็น ใช่: (1) โหลด CSS พื้นผิว MuTMS ภายใต้โหมดสีของ Everon / Boost; (2) ไม่ให้หน้าแรกที่กำหนดเอง (tool_muhome) ใช้สกินเลย์เอาต์แดชบอร์ด; (3) สะท้อนรูปลักษณ์ Boost ของเทแนนท์ (สีแบรนด์, SCSS, พื้นหลังไซต์และหน้าเข้าสู่ระบบ) เข้า Everon และล้างแคช CSS ของธีมรายเทแนนท์; (4) ให้ Flavour ของ Boost Union ใช้กับเทแนนท์ MuTMS ได้ (จับคู่ด้านล่างในแท็บ MuTMS นี้) และใช้โลโก้/favicon MuTMS แบบบางเป็นทางเลือกเมื่อไม่มีโลโก้ Flavour ที่ชนะ — รวมหน้าเข้าสู่ระบบของผู้เยี่ยมชมเมื่อ forcelogin จะเปลี่ยนเส้นทางไฟล์ Look ของ Flavour ค่าเริ่มต้น: ไม่ เปิดหลังจากติดตั้งปลั๊กอิน MuTMS แล้ว';
+$string['flavourtenantspage'] = 'Flavour ของเทแนนท์';
+$string['flavourtenantsheading'] = 'ใช้ Flavour กับเทแนนท์ MuTMS';
+$string['flavourtenantsheading_desc'] = 'จับคู่ Flavour ของ Boost Union กับเทแนนท์ MuTMS ที่นี่ การจับคู่จะทำงานเฉพาะเมื่อความเข้ากันได้กับ MuTMS เปิดอยู่';
+$string['flavourtenantsmap'] = 'การจับคู่ Flavour กับเทแนนท์';
+$string['flavourtenantsmap_desc'] = 'สำหรับแต่ละ Flavour ให้เลือก ใช้กับเทแนนท์ แล้วเลือกเทแนนท์ MuTMS ที่ควรจับคู่';
+$string['flavourtenantssettingalert'] = 'สินทรัพย์ Look ของ Flavour (โลโก้, favicon, SCSS และตัวควบคุมที่เกี่ยวข้อง) ตั้งค่าภายใน Flavour ของ Boost Union';
+$string['flavourtenantssettingmodal'] = '<strong>Flavours</strong><br />Flavour ของ Boost Union เก็บสินทรัพย์ Look ที่สร้างแบรนด์ให้บริบท (โลโก้, favicon, SCSS และตัวควบคุมที่เกี่ยวข้อง) ในแท็บ MuTMS นี้ คุณเลือกเพียงว่า Flavour แต่ละรายการใช้กับเทแนนท์ MuTMS ใด คลิกไอคอน «Manage flavours» เพื่อเปิดภาพรวม Flavour ของ Boost Union แล้วสร้างหรือแก้ไข Flavour';
+$string['flavourtenantsmapinvalid'] = 'บันทึกการจับคู่ Flavour กับเทแนนท์ไม่ได้ เพราะข้อมูลที่ส่งมาไม่ถูกต้อง';
+$string['flavourtenantsintro'] = 'สำหรับ Flavour ของ Boost Union แต่ละรายการ ให้เลือกว่าจะใช้เมื่อเทแนนท์ MuTMS ทำงานอยู่หรือไม่ การจับคู่ใช้ลำดับ Flavour เดียวกับหมวดหมู่และ cohort (รายการที่ตรงรายการแรกชนะ) ภายใน Flavour จะตรวจหมวดหมู่ก่อน แล้วจึง cohort แล้วจึงเทแนนท์ วาง Flavour ทั้งเทแนนท์ไว้สูงกว่าในรายการ Flavours เมื่อควรชนะ Flavour ของหมวดหมู่ในหน้าหมวดหมู่';
+$string['flavourapplytotenants'] = 'ใช้กับเทแนนท์';
+$string['flavourapplytotenants_help'] = 'เมื่อเป็น ใช่ Flavour นี้จับคู่ได้ขณะที่เทแนนท์ MuTMS ที่เลือกเป็นเทแนนท์ที่ใช้งานอยู่ (สลับเซสชัน เทแนนท์ที่บังคับ หรือสมาชิกเทแนนท์) ต้องเปิดความเข้ากันได้กับ MuTMS ของ Everon';
+$string['flavourtenants'] = 'เทแนนท์';
+$string['flavourtenants_help'] = 'เทแนนท์ MuTMS ที่ Flavour นี้ใช้ด้วยเมื่อ ใช้กับเทแนนท์ เป็น ใช่';
+$string['flavourtenantsneedcompat'] = 'ความเข้ากันได้กับ MuTMS ของ Everon ปิดอยู่ การจับคู่ Flavour ของเทแนนท์จะไม่ทำงานจนกว่าคุณจะเปิดด้านบนในแท็บ MuTMS นี้';
+$string['flavourtenantsneedmutenancy'] = 'มัลติเทแนนท์ของ MuTMS (tool_mutenancy) ไม่ได้เปิดใช้บนไซต์นี้';
+$string['flavourtenantsnone'] = 'ยังไม่มี Flavour ของ Boost Union สร้าง Flavour ที่ Boost Union → Flavours แล้วกลับมาที่นี่เพื่อจับคู่กับเทแนนท์';
+$string['flavourtenantstenantsnone'] = 'ไม่พบเทแนนท์ MuTMS ที่ใช้งานอยู่';
+
+// Status check: Boost Union child-theme flavour callbacks.
+$string['checkflavourhookok'] = 'Flavour ของ Boost Union เรียกคอลแบ็กของธีมลูก และ Everon ได้ทำให้คอลแบ็กเหล่านั้นทำงาน';
+$string['checkflavourhookok_details'] = 'Flavour ที่จับคู่กับเทแนนท์ใช้ผ่าน theme_boost_union_everon_extend_flavour_cache_key และ theme_boost_union_everon_flavour_applies Everon ไม่เขียนทับ flavourslib.php';
+$string['checkflavourhookmissing'] = 'flavourslib.php ของ Boost Union ไม่ได้เรียกคอลแบ็ก Flavour ของธีมลูก';
+$string['checkflavourhookmissing_details'] = 'ใช้ theme/boost_union_everon/patches/upstream/boost-union-flavour-callbacks.patch ครั้งเดียวกับ theme/boost_union/flavours/flavourslib.php จากราก public ของ Moodle แล้วล้างแคช อย่าใช้แพตช์ที่เลิกใช้แล้ว patches/boost_union-flavour-tenant-hook.patch';
+$string['checkflavourhooklegacy'] = 'flavourslib.php ของ Boost Union ยังมีฮุคภายในของ Everon ที่เลิกใช้แล้ว';
+$string['checkflavourhooklegacy_details'] = 'แทนที่บล็อกเฉพาะ Everon ด้วย patches/upstream/boost-union-flavour-callbacks.patch อย่าเก็บทั้งสองอย่าง Everon จะไม่เขียนทับไฟล์';
+$string['checkflavourhookmissingbu'] = 'ไม่พบ flavourslib.php ของ Boost Union';
+$string['checkflavourhookmissingbu_details'] = 'ติดตั้ง theme_boost_union ก่อนที่ Flavour เทแนนท์ MuTMS ของ Everon จะใช้ได้';
 
 // Privacy API.
 $string['privacy:metadata'] = 'ธีม Everon ไม่เก็บข้อมูลส่วนบุคคลของผู้ใช้ใด ๆ ค่ากำหนดการเข้าถึงและโหมดโฟกัสถูกเก็บในเบราว์เซอร์เท่านั้น ลิงก์ Launch Pad เลย์เอาต์หลักสูตรของฉัน สถิติหลักสูตรของฉัน เลย์เอาต์แดชบอร์ด และแถบนำทางแบบกะทัดรัดเป็นการตั้งค่าผู้ดูแลระดับไซต์';
