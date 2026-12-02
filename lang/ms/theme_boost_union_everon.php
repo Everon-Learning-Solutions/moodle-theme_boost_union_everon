@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Dayakan Modus Fokus';
 $string['enablefocusmode_desc'] = 'Tunjukkan butang Modus Fokus (bahagian bawah kanan) pada halaman utama kursus, bahagian dan aktiviti. Lalai: Ya.';
 $string['focusmodeenable'] = 'Modus Fokus';
 $string['focusmodedisable'] = 'Keluar modus fokus';
-$string['focusmodenotice'] = 'Modus Fokus dihidupkan. Klik × di bahagian bawah kanan untuk mematikannya.';
 
 
 // Settings: User menu tiles tab.

@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Enable Focus Mode';
 $string['enablefocusmode_desc'] = 'Show the Focus Mode button (bottom-right) on course home, section, and activity pages. Default: Yes.';
 $string['focusmodeenable'] = 'Focus mode';
 $string['focusmodedisable'] = 'Exit focus mode';
-$string['focusmodenotice'] = 'Focus mode is on. Click × at the bottom right to turn it off.';
 
 
 // Settings: User menu tiles tab.

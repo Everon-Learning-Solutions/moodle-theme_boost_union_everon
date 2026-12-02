@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Bật Chế độ tập trung';
 $string['enablefocusmode_desc'] = 'Hiển thị nút Chế độ tập trung (góc dưới bên phải) trên trang chủ khóa học, trang phần và trang hoạt động. Mặc định: Có.';
 $string['focusmodeenable'] = 'Chế độ tập trung';
 $string['focusmodedisable'] = 'Thoát chế độ tập trung';
-$string['focusmodenotice'] = 'Chế độ tập trung đang bật. Nhấp × ở góc dưới bên phải để tắt.';
 
 
 // Settings: User menu tiles tab.

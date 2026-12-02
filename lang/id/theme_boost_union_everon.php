@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Aktifkan Mode Fokus';
 $string['enablefocusmode_desc'] = 'Tampilkan tombol Mode Fokus (kanan bawah) di halaman beranda kursus, bagian, dan aktivitas. Default: Ya.';
 $string['focusmodeenable'] = 'Mode fokus';
 $string['focusmodedisable'] = 'Keluar dari mode fokus';
-$string['focusmodenotice'] = 'Mode fokus aktif. Klik × di kanan bawah untuk mematikannya.';
 
 
 // Settings: User menu tiles tab.

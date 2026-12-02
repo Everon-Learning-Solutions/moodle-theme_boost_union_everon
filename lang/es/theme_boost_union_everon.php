@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Activar Modo enfoque';
 $string['enablefocusmode_desc'] = 'Mostrar el botón de Modo enfoque (abajo a la derecha) en las páginas de inicio del curso, sección y actividad. Predeterminado: Sí.';
 $string['focusmodeenable'] = 'Modo enfoque';
 $string['focusmodedisable'] = 'Salir del modo enfoque';
-$string['focusmodenotice'] = 'El modo enfoque está activado. Haga clic en × abajo a la derecha para desactivarlo.';
 
 
 // Settings: User menu tiles tab.

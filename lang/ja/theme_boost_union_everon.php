@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'フォーカスモードを有効にする';
 $string['enablefocusmode_desc'] = 'コースホーム、セクション、活動ページにフォーカスモードボタン（右下）を表示します。デフォルト: はい。';
 $string['focusmodeenable'] = 'フォーカスモード';
 $string['focusmodedisable'] = 'フォーカスモードを終了';
-$string['focusmodenotice'] = 'フォーカスモードがオンです。右下の × をクリックしてオフにしてください。';
 
 
 // Settings: User menu tiles tab.

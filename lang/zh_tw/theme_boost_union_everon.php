@@ -158,7 +158,6 @@ $string['enablefocusmode'] = '啟用專注模式';
 $string['enablefocusmode_desc'] = '在課程首頁、章節頁與活動頁顯示專注模式按鈕（右下角）。預設：是。';
 $string['focusmodeenable'] = '專注模式';
 $string['focusmodedisable'] = '結束專注模式';
-$string['focusmodenotice'] = '專注模式已開啟。點一下右下角的 × 即可關閉。';
 
 
 // Settings: User menu tiles tab.

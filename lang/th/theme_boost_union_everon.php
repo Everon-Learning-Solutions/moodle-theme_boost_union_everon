@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'เปิดใช้โหมดโฟกัส';
 $string['enablefocusmode_desc'] = 'แสดงปุ่มโหมดโฟกัส (มุมล่างขวา) บนหน้าหลักหลักสูตร หน้าส่วน และหน้ากิจกรรม ค่าเริ่มต้น: ใช่';
 $string['focusmodeenable'] = 'โหมดโฟกัส';
 $string['focusmodedisable'] = 'ออกจากโหมดโฟกัส';
-$string['focusmodenotice'] = 'โหมดโฟกัสเปิดอยู่ คลิก × ที่มุมล่างขวาเพื่อปิด';
 
 
 // Settings: User menu tiles tab.

@@ -158,7 +158,6 @@ $string['enablefocusmode'] = '집중 모드 사용';
 $string['enablefocusmode_desc'] = '강의 홈, 섹션, 활동 페이지에 집중 모드 버튼(오른쪽 아래)을 표시합니다. 기본값: 예.';
 $string['focusmodeenable'] = '집중 모드';
 $string['focusmodedisable'] = '집중 모드 종료';
-$string['focusmodenotice'] = '집중 모드가 켜져 있습니다. 오른쪽 아래 ×를 클릭하여 끄세요.';
 
 
 // Settings: User menu tiles tab.

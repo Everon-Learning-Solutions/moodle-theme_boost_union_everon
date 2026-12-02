@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Abilita Modalità Focus';
 $string['enablefocusmode_desc'] = 'Mostra il pulsante Modalità Focus (in basso a destra) nelle pagine home del corso, sezione e attività. Predefinito: Sì.';
 $string['focusmodeenable'] = 'Modalità Focus';
 $string['focusmodedisable'] = 'Esci dalla modalità Focus';
-$string['focusmodenotice'] = 'La modalità Focus è attiva. Fai clic su × in basso a destra per disattivarla.';
 
 
 // Settings: User menu tiles tab.

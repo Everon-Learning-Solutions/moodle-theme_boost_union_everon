@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'تمكين وضع التركيز';
 $string['enablefocusmode_desc'] = 'إظهار زر وضع التركيز (أسفل اليمين) في صفحات الصفحة الرئيسية للمقرر والقسم والنشاط. الافتراضي: نعم.';
 $string['focusmodeenable'] = 'وضع التركيز';
 $string['focusmodedisable'] = 'الخروج من وضع التركيز';
-$string['focusmodenotice'] = 'وضع التركيز مفعّل. انقر على × في أسفل اليمين لإيقافه.';
 
 
 // Settings: User menu tiles tab.

@@ -21,12 +21,12 @@
  * @copyright  2026 Project Theme / Jason Dorey
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['core/str'], function(Str) {
+define(['core/str', 'bootstrap'], function(Str, Bootstrap) {
+
+    const Tooltip = Bootstrap.Tooltip;
 
     const SELECTORS = {
         button: '[data-action="everon-focus-toggle"]',
-        page: '#page',
-        pageContent: '#page-content',
         notice: '.theme-boost-union-everon-focus-notice',
         floats: '[data-region="footer-container-popover"]',
         help: '.btn-footer-popover[data-action="footer-popover"]',
@@ -244,32 +244,66 @@ define(['core/str'], function(Str) {
         // desynced the drawer nodes (still .show) from #page.
     };
 
-    const updateButton = (button, enabled, enableLabel, disableLabel) => {
-        button.classList.toggle(ACTIVE_CLASS, enabled);
-        button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-        button.setAttribute('aria-label', enabled ? disableLabel : enableLabel);
-        button.setAttribute('title', enabled ? disableLabel : enableLabel);
-        button.querySelector('.theme-boost-union-everon-focus-btn__icon--off')?.toggleAttribute('hidden', enabled);
-        button.querySelector('.theme-boost-union-everon-focus-btn__icon--on')?.toggleAttribute('hidden', !enabled);
+    /**
+     * Bootstrap tooltip to the left of the FAB.
+     *
+     * Course index does not dismiss its tooltip on mouse leave. Opening the
+     * drawer focuses the close button, so "Close course index" stays up until
+     * the user clicks elsewhere and the button blurs. Closing it focuses the
+     * open button the same way. After a Focus click, focus is moved back onto
+     * this button so the new label stays until the next click outside.
+     *
+     * @param {HTMLButtonElement} button
+     * @param {string} label
+     * @param {boolean} [pin=false] Keep the tooltip visible after a user toggle.
+     */
+    let ignoreNextOutsideClick = false;
+
+    const syncTooltip = (button, label, pin = false) => {
+        button.setAttribute('aria-label', label);
+        Tooltip.getInstance(button)?.dispose();
+        button.dataset.bsToggle = 'tooltip';
+        button.dataset.bsPlacement = 'left';
+        button.setAttribute('title', label);
+        new Tooltip(button);
+        if (button.dataset.everonTooltipEscape !== '1') {
+            button.dataset.everonTooltipEscape = '1';
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    Tooltip.getInstance(button)?.hide();
+                }
+            });
+            // The opening click bubbles to the document. Skip that one, then
+            // any later click outside the button dismisses the tip, including
+            // clicks on text that never take focus.
+            document.addEventListener('click', (event) => {
+                if (ignoreNextOutsideClick) {
+                    ignoreNextOutsideClick = false;
+                    return;
+                }
+                if (event.target instanceof Element && button.contains(event.target)) {
+                    return;
+                }
+                Tooltip.getInstance(button)?.hide();
+            });
+        }
+        if (!pin) {
+            return;
+        }
+        ignoreNextOutsideClick = true;
+        // The click already focused this button, so focus() does not emit
+        // another focusin. Dispatch it so the tip stays after the pointer
+        // leaves, the same way the course index button keeps its tip.
+        button.focus({preventScroll: true});
+        button.dispatchEvent(new FocusEvent('focusin', {bubbles: true}));
     };
 
-    const updateNotice = (enabled, noticeText) => {
-        const host = document.querySelector(SELECTORS.pageContent);
-        if (!host) {
-            return;
-        }
-        let notice = document.querySelector(SELECTORS.notice);
-        if (!enabled) {
-            notice?.remove();
-            return;
-        }
-        if (!notice) {
-            notice = document.createElement('div');
-            notice.className = 'theme-boost-union-everon-focus-notice';
-            notice.setAttribute('role', 'status');
-            host.prepend(notice);
-        }
-        notice.textContent = noticeText;
+    const updateButton = (button, enabled, enableLabel, disableLabel, pinTooltip = false) => {
+        button.classList.toggle(ACTIVE_CLASS, enabled);
+        button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        syncTooltip(button, enabled ? disableLabel : enableLabel, pinTooltip);
+        button.querySelector('.theme-boost-union-everon-focus-btn__icon--off')?.toggleAttribute('hidden', enabled);
+        button.querySelector('.theme-boost-union-everon-focus-btn__icon--on')?.toggleAttribute('hidden', !enabled);
     };
 
     const createFocusButton = (scope) => {
@@ -389,18 +423,18 @@ define(['core/str'], function(Str) {
         }
         button.dataset.everonFocusBound = '1';
 
+        document.querySelector(SELECTORS.notice)?.remove();
+
         Promise.all([
             Str.get_string('focusmodeenable', 'theme_boost_union_everon'),
             Str.get_string('focusmodedisable', 'theme_boost_union_everon'),
-            Str.get_string('focusmodenotice', 'theme_boost_union_everon'),
-        ]).then(([enableLabel, disableLabel, noticeText]) => {
-            const applyState = (enabled) => {
+        ]).then(([enableLabel, disableLabel]) => {
+            const applyState = (enabled, pinTooltip = false) => {
                 applyFocusMode(enabled);
-                updateButton(button, enabled, enableLabel, disableLabel);
-                updateNotice(enabled, noticeText);
+                updateButton(button, enabled, enableLabel, disableLabel, pinTooltip);
             };
-            const setState = (enabled) => {
-                applyState(enabled);
+            const setState = (enabled, pinTooltip = false) => {
+                applyState(enabled, pinTooltip);
                 writeStoredState(scope, enabled);
             };
 
@@ -413,7 +447,7 @@ define(['core/str'], function(Str) {
 
             button.addEventListener('click', (event) => {
                 event.preventDefault();
-                setState(!isFocusModeActive());
+                setState(!isFocusModeActive(), true);
             });
         }).catch(() => {
             const enabled = readStoredState(scope) || isFocusModeActive();
@@ -421,13 +455,14 @@ define(['core/str'], function(Str) {
                 applyFocusMode(true);
             }
             button.classList.toggle(ACTIVE_CLASS, enabled);
+            syncTooltip(button, enabled ? 'Exit focus mode' : 'Focus mode');
             button.addEventListener('click', (event) => {
                 event.preventDefault();
                 const next = !isFocusModeActive();
                 applyFocusMode(next);
                 writeStoredState(scope, next);
                 button.classList.toggle(ACTIVE_CLASS, next);
-                updateNotice(next, 'Focus mode is on. Click × at the bottom right to turn it off.');
+                syncTooltip(button, next ? 'Exit focus mode' : 'Focus mode', true);
             });
         });
     };

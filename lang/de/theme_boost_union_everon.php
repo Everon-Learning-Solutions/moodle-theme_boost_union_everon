@@ -158,7 +158,6 @@ $string['enablefocusmode'] = 'Fokusmodus aktivieren';
 $string['enablefocusmode_desc'] = 'Fokusmodus-Schaltfläche (unten rechts) auf Kursstart-, Abschnitts- und Aktivitätsseiten anzeigen. Standard: Ja.';
 $string['focusmodeenable'] = 'Fokusmodus';
 $string['focusmodedisable'] = 'Fokusmodus beenden';
-$string['focusmodenotice'] = 'Fokusmodus ist aktiv. Klicken Sie unten rechts auf ×, um ihn auszuschalten.';
 
 
 // Settings: User menu tiles tab.
