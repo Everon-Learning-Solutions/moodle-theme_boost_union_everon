@@ -294,10 +294,10 @@ body.theme-boost-union-everon-dashboard :is(.block-myoverview, .block-recentlyac
     display: none !important;
 }
 
-/* Only show the on-image chip when the course is favourited */
-body.theme-boost-union-everon-mycourses :is(.block-myoverview, .block-recentlyaccessedcourses) .course-card [data-region="favourite-icon"]:has([data-region="is-favourite"].hidden),
+/* Only show the on-image chip when the course is favourited.
+   :not(:has()) matches the same two states as :has([data-region="is-favourite"].hidden)
+   without leaving an attribute selector inside :has() for scssphp @extend matching. */
 body.theme-boost-union-everon-mycourses :is(.block-myoverview, .block-recentlyaccessedcourses) .course-card [data-region="favourite-icon"]:not(:has([data-region="is-favourite"]:not(.hidden))),
-body.theme-boost-union-everon-dashboard :is(.block-myoverview, .block-recentlyaccessedcourses) .course-card [data-region="favourite-icon"]:has([data-region="is-favourite"].hidden),
 body.theme-boost-union-everon-dashboard :is(.block-myoverview, .block-recentlyaccessedcourses) .course-card [data-region="favourite-icon"]:not(:has([data-region="is-favourite"]:not(.hidden))) {
     display: none;
 }
