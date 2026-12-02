@@ -23,6 +23,8 @@
     pointer-events: none;
     width: auto;
     height: auto;
+    /* Match the drawer open/close timing in Boost layout.scss. */
+    transition: right 0.2s ease;
 }
 
 .footer-popover [data-region="footer-container-popover"].theme-boost-union-everon-footer-floats > .btn-footer-popover,
@@ -34,7 +36,9 @@
     margin: 0;
     pointer-events: auto;
     flex-shrink: 0;
-    display: inline-flex !important;
+    /* Do not set display. .btn-icon is already inline-flex, and an !important
+     * display here overrides Boost Union's footer-button visibility
+     * (mobile-only / desktop-only) and Boost's small-screen hide. */
 }
 
 /* Fold Union’s fixed footer-buttons into the same flex column. */
@@ -89,9 +93,22 @@
     bottom: calc(1rem + max(80px, 3rem));
 }
 
+/* Shift the stack only when the right drawer is flush with the viewport.
+ * limitedwidth and pagelayout-standard anchor the drawer beside .main-inner
+ * (theme/boost/scss/moodle/layout.scss), so the corner buttons stay put.
+ * Boost Union flushes those drawers again when an outside or header block
+ * region is on the page; follow that case, using the configured drawer width
+ * ($drawer-right-width / blockdrawerwidth) instead of a fixed pixel guess.
+ * This file is compiled as Extra SCSS, so the Sass variable is in scope. */
 @media (min-width: 992px) {
-    #page.drawers.show-drawer-right .theme-boost-union-everon-footer-floats {
-        right: calc(320px + 2rem);
+    body:not(.theme-boost-union-everon-focus-mode):not(.pagelayout-standard):not(.limitedwidth) #page.drawers.show-drawer-right .theme-boost-union-everon-footer-floats,
+    body.limitedwidth:not(.theme-boost-union-everon-focus-mode):has(
+        #theme-block-region-outside-left,
+        #theme-block-region-outside-right,
+        #theme-block-region-outside-top,
+        #theme-block-region-header
+    ) #page.drawers.show-drawer-right .theme-boost-union-everon-footer-floats {
+        right: calc(#{$drawer-right-width} + 2rem);
     }
 }
 
@@ -143,10 +160,48 @@ body.theme-boost-union-everon-focus-mode .region_main_settings_menu_proxy {
 
 html.theme-boost-union-everon-focus-mode .drawer.drawer-left,
 html.theme-boost-union-everon-focus-mode .drawer.drawer-right,
+html.theme-boost-union-everon-focus-mode .drawer.drawer-top,
 body.theme-boost-union-everon-focus-mode .drawer.drawer-left,
-body.theme-boost-union-everon-focus-mode .drawer.drawer-right {
+body.theme-boost-union-everon-focus-mode .drawer.drawer-right,
+body.theme-boost-union-everon-focus-mode .drawer.drawer-top {
     visibility: hidden !important;
     pointer-events: none !important;
+}
+
+/* Off-canvas is the navbar 9-dots drawer (non-editing) or an inline collapse (editing).
+ * Hide the control, the divider in front of it, and the editing panel. An open
+ * drawer keeps its .show class; only the dimmed backdrop is suppressed here. */
+html.theme-boost-union-everon-focus-mode .drawer-offcanvas-toggle,
+body.theme-boost-union-everon-focus-mode .drawer-offcanvas-toggle,
+html.theme-boost-union-everon-focus-mode .divider:has(+ .drawer-offcanvas-toggle),
+body.theme-boost-union-everon-focus-mode .divider:has(+ .drawer-offcanvas-toggle),
+html.theme-boost-union-everon-focus-mode #theme-block-region-offcanvas-editing,
+body.theme-boost-union-everon-focus-mode #theme-block-region-offcanvas-editing {
+    display: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode:has(#theme_boost_union-drawers-offcanvas.show) .modal-backdrop,
+body.theme-boost-union-everon-focus-mode:has(#theme_boost_union-drawers-offcanvas.show) .modal-backdrop {
+    display: none !important;
+}
+
+/* Outside regions and the Header block region sit outside the content flow.
+ * display:none gives their space back; the nodes stay so exiting focus restores them. */
+html.theme-boost-union-everon-focus-mode #theme-block-region-outside-top,
+html.theme-boost-union-everon-focus-mode #theme-block-region-outside-bottom,
+html.theme-boost-union-everon-focus-mode #theme-block-region-outside-left,
+html.theme-boost-union-everon-focus-mode #theme-block-region-outside-right,
+html.theme-boost-union-everon-focus-mode .theme-block-region-outside-left-spacer,
+html.theme-boost-union-everon-focus-mode .theme-block-region-outside-right-spacer,
+html.theme-boost-union-everon-focus-mode .theme-block-region-header-wrapper,
+body.theme-boost-union-everon-focus-mode #theme-block-region-outside-top,
+body.theme-boost-union-everon-focus-mode #theme-block-region-outside-bottom,
+body.theme-boost-union-everon-focus-mode #theme-block-region-outside-left,
+body.theme-boost-union-everon-focus-mode #theme-block-region-outside-right,
+body.theme-boost-union-everon-focus-mode .theme-block-region-outside-left-spacer,
+body.theme-boost-union-everon-focus-mode .theme-block-region-outside-right-spacer,
+body.theme-boost-union-everon-focus-mode .theme-block-region-header-wrapper {
+    display: none !important;
 }
 
 html.theme-boost-union-everon-focus-mode #page.drawers,
