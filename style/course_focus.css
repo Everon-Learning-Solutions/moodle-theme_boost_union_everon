@@ -112,20 +112,11 @@
     }
 }
 
-/* —— Floating focus button —— */
-.btn-footer-everon-focus {
-    border: none !important;
-    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
-}
-
+/* —— Floating focus button ——
+ * Same surface as the footer help button (.btn.btn-icon.rounded-circle.text-bg-secondary):
+ * no drop shadow, no border override. */
 .btn-footer-everon-focus .fa {
     color: inherit;
-}
-
-/* Boost dark leaves utility .bg-secondary light; paint the FAB like remapped .btn-secondary. */
-:root[data-bs-theme="dark"] .btn-footer-everon-focus.bg-secondary {
-    background-color: var(--bs-secondary-bg, #343a40) !important;
-    color: var(--bs-body-color, #dee2e6) !important;
 }
 
 .theme-boost-union-everon-focus-btn__icon {

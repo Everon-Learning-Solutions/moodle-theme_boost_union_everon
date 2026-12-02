@@ -313,7 +313,7 @@ define(['core/str', 'bootstrap'], function(Str, Bootstrap) {
             'btn',
             'btn-icon',
             'rounded-circle',
-            'bg-secondary',
+            'text-bg-secondary',
             'btn-footer-everon-focus',
             'theme-boost-union-everon-focus-btn',
         ].join(' ');
@@ -407,7 +407,8 @@ define(['core/str', 'bootstrap'], function(Str, Bootstrap) {
         }
         floats.classList.add('theme-boost-union-everon-footer-floats');
         syncUnionFooterButtons(floats);
-        button.classList.add('bg-secondary');
+        button.classList.remove('bg-secondary');
+        button.classList.add('text-bg-secondary');
         button.dataset.focusscope = scope;
         if (isCourseScope(scope)) {
             button.dataset.courseid = scope;
