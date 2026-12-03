@@ -30,6 +30,21 @@
     height: 100%;
 }
 
+/* Core returns focus here when a pointer closes the drawer on a non-focusable
+   target. .nav-link:focus paints that as a blue ring. Keep the ring for keyboard
+   only. */
+#usernavigation #nav-message-popover-container .popover-region-toggle:focus,
+#usernavigation [data-region="popover-region-messages"] .popover-region-toggle:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+#usernavigation #nav-message-popover-container .popover-region-toggle:focus-visible,
+#usernavigation [data-region="popover-region-messages"] .popover-region-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 0.25rem rgba(15, 108, 191, 0.75);
+}
+
 /* Do not push the page or dim it when messages open as a navbar panel. */
 body.everon-message-popover-open.drawer-open-right,
 body.everon-message-popover-open.drawer-open-right #page.drawers,

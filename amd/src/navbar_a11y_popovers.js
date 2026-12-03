@@ -24,27 +24,6 @@ define([
     const TENANT_SWITCH_DIALOG_SELECTOR = 'dialog.muform-dialog.everon-tenant-switch-dialog[open]';
 
     let mutexBound = false;
-    let inputModeBound = false;
-
-    /**
-     * Pointer clicks on navbar links still match :focus-visible. Record the
-     * input mode so those clicks do not paint a focus ring; Tab restores it.
-     */
-    const bindInputMode = () => {
-        if (inputModeBound) {
-            return;
-        }
-        inputModeBound = true;
-        const root = document.documentElement;
-        document.addEventListener('pointerdown', () => {
-            root.setAttribute('data-everon-input', 'pointer');
-        }, true);
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Tab') {
-                root.setAttribute('data-everon-input', 'keyboard');
-            }
-        }, true);
-    };
 
     const closeTenantSwitchDialog = () => {
         document.querySelectorAll(TENANT_SWITCH_DIALOG_SELECTOR).forEach((dialog) => {
@@ -243,7 +222,6 @@ define([
         closeUserMenu: closeUserMenu,
         closeNavbarPopoversExcept: closeNavbarPopoversExcept,
         init: function() {
-            bindInputMode();
             bindUserMenuMutex();
             bindUserMenuClose();
             bindNotificationRestingFocus();
