@@ -15,7 +15,7 @@
     height: auto !important;
     right: 0;
     top: 100%;
-    margin-top: 0.25rem;
+    margin-top: var(--everon-popover-offset, 0.45rem);
     border-radius: var(--everon-popover-radius, 0.75rem);
     overflow: hidden !important;
     pointer-events: auto !important;

@@ -678,7 +678,7 @@ html.theme-boost-union-everon-a11y-big-cursor * {
     right: 0;
     left: auto;
     top: 100%;
-    margin-top: 0.35rem;
+    margin-top: var(--everon-popover-offset, 0.45rem);
     z-index: 1050;
 }
 #nav-accessibility-popover-container {

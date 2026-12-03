@@ -123,7 +123,7 @@ define([
      */
     const getPopoverGapPx = () => {
         const rootFont = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-        return 0.35 * rootFont;
+        return 0.45 * rootFont;
     };
 
     /**

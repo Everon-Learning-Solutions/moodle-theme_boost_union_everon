@@ -34,7 +34,7 @@
     max-width: min(22.5rem, calc(100vw - 1.5rem)) !important;
     height: auto !important;
     max-height: min(85vh, 40rem) !important;
-    margin-top: 0.35rem;
+    margin-top: var(--everon-popover-offset, 0.45rem);
     padding: 0;
     border: var(
         --everon-popover-border,
@@ -66,19 +66,6 @@
 #nav-popover-favourites-container.collapsed .popover-region-container {
     display: none;
     pointer-events: none !important;
-}
-
-/* Caret — accent outer / panel-fill inner (same metaphor as usermenu). */
-#nav-popover-favourites-container .popover-region-toggle::before {
-    border-bottom-color: color-mix(
-        in srgb,
-        var(--everon-popover-accent, var(--cn-primary, var(--bs-primary, #e67e22))) 55%,
-        rgba(63, 68, 78, 0.28)
-    );
-}
-
-#nav-popover-favourites-container .popover-region-toggle::after {
-    border-bottom-color: var(--everon-popover-bg, #f3f4f6);
 }
 
 /* Header — Launch Pad / a11y muted section title */
@@ -241,8 +228,4 @@
 :root[data-bs-theme="dark"] #nav-popover-favourites-container .popover-region-container {
     background: var(--everon-popover-bg, #2b3035);
     color: var(--everon-popover-text, #dee2e6);
-}
-
-:root[data-bs-theme="dark"] #nav-popover-favourites-container .popover-region-toggle::after {
-    border-bottom-color: var(--everon-popover-bg, #2b3035);
 }

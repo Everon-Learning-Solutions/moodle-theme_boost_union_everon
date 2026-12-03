@@ -20,6 +20,9 @@
     /* Base for accent color-mix on active/hover tiles (must not stay white in dark). */
     --everon-popover-active-mix-base: #fff;
     --everon-popover-radius: 0.75rem;
+    /* Shared gap under the navbar. Usermenu and the navbar popovers must use this
+       so their top edges line up. Caret offset below uses the same value. */
+    --everon-popover-offset: 0.45rem;
     --everon-popover-border: 1px solid color-mix(
         in srgb,
         var(--everon-popover-accent) 38%,
@@ -142,4 +145,70 @@
 .everon-popover-header__actions .everon-popover-close:hover .icon,
 .everon-popover-header__actions .everon-popover-close:focus-visible .icon {
     color: inherit;
+}
+
+/*
+ * Accessibility, messages, notifications, starred, and Launch Pad use the
+ * system border (--bs-border-color), not the accent-tinted usermenu edge.
+ * Drop the accent hairline from the shadow so it does not recolor that edge.
+ * Usermenu keeps --everon-popover-border from :root.
+ */
+#nav-accessibility-popover-container,
+#nav-message-popover-container,
+[data-region="popover-region-messages"],
+#nav-notification-popover-container,
+#nav-popover-favourites-container,
+#nav-launchpad-popover-container,
+[data-region="right-hand-drawer"]:has([data-region="message-drawer"]).drawer,
+[data-region="right-hand-drawer"].custom-navbar__message-drawer-popover.drawer,
+[data-region="right-hand-drawer"].everon-message-drawer-popover.drawer {
+    --everon-popover-border: 1px solid var(--bs-border-color, #dee2e6);
+    --everon-popover-shadow: 0 12px 36px rgba(63, 68, 78, 0.14);
+}
+
+:root[data-bs-theme="dark"] #nav-accessibility-popover-container,
+:root[data-bs-theme="dark"] #nav-message-popover-container,
+:root[data-bs-theme="dark"] [data-region="popover-region-messages"],
+:root[data-bs-theme="dark"] #nav-notification-popover-container,
+:root[data-bs-theme="dark"] #nav-popover-favourites-container,
+:root[data-bs-theme="dark"] #nav-launchpad-popover-container,
+:root[data-bs-theme="dark"] [data-region="right-hand-drawer"]:has([data-region="message-drawer"]).drawer,
+:root[data-bs-theme="dark"] [data-region="right-hand-drawer"].custom-navbar__message-drawer-popover.drawer,
+:root[data-bs-theme="dark"] [data-region="right-hand-drawer"].everon-message-drawer-popover.drawer {
+    --everon-popover-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * Navbar popover caret. Core draws it on the toggle (bottom: 0, right: 7px),
+ * pointing up into the button. Panels sit --everon-popover-offset below that
+ * edge and clip overflow, so the caret cannot be painted on the panel. Shift it
+ * down by the same offset so the base meets the panel border, and inset it to
+ * 1.05rem so the base sits on the flat top edge past the 0.75rem corner radius
+ * (the core 7px inset lands on the curve and leaves a gap). Outer triangle uses
+ * the same system border color as the panel; inner triangle is the panel fill
+ * and overlaps the border by 1px. z-index stays above the panel (1050).
+ * Collapsed popovers still hide both carets via Boost's .collapsed rule.
+ */
+#nav-accessibility-popover-container .popover-region-toggle::before,
+#nav-message-popover-container .popover-region-toggle::before,
+[data-region="popover-region-messages"] .popover-region-toggle::before,
+#nav-notification-popover-container .popover-region-toggle::before,
+#nav-popover-favourites-container .popover-region-toggle::before,
+#nav-launchpad-popover-container .popover-region-toggle::before {
+    right: 1.05rem;
+    bottom: calc(-1 * var(--everon-popover-offset, 0.45rem));
+    z-index: 1051;
+    border-bottom-color: var(--bs-border-color, #dee2e6);
+}
+
+#nav-accessibility-popover-container .popover-region-toggle::after,
+#nav-message-popover-container .popover-region-toggle::after,
+[data-region="popover-region-messages"] .popover-region-toggle::after,
+#nav-notification-popover-container .popover-region-toggle::after,
+#nav-popover-favourites-container .popover-region-toggle::after,
+#nav-launchpad-popover-container .popover-region-toggle::after {
+    right: calc(1.05rem + 1px);
+    bottom: calc(-1 * var(--everon-popover-offset, 0.45rem) - 1px);
+    z-index: 1052;
+    border-bottom-color: var(--everon-popover-bg, #f3f4f6);
 }

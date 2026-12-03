@@ -108,7 +108,7 @@ body.custom-navbar__message-popover-open #page {
 #nav-message-popover-container
     > [data-region="right-hand-drawer"].everon-message-drawer-mounted.drawer {
     position: absolute !important;
-    top: calc(100% + 0.35rem) !important;
+    top: calc(100% + var(--everon-popover-offset, 0.45rem)) !important;
     right: 0 !important;
     left: auto !important;
     bottom: auto !important;
@@ -124,7 +124,7 @@ body.custom-navbar__message-popover-open #page {
     position: fixed !important;
     top: var(
         --everon-message-popover-top,
-        var(--cn-cluster-popover-top, calc(3.5rem + 0.35rem))
+        var(--cn-cluster-popover-top, calc(3.5rem + var(--everon-popover-offset, 0.45rem)))
     ) !important;
     bottom: auto !important;
 }
