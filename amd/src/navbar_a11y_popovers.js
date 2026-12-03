@@ -54,6 +54,11 @@ define([
         const drawer = document.querySelector(MESSAGE_DRAWER_SELECTOR + ' [data-region="message-drawer"]');
         const drawerRoot = drawer ? drawer.closest(MESSAGE_DRAWER_SELECTOR) : null;
         if (drawerRoot && !drawerRoot.classList.contains('hidden')) {
+            // Another navbar control is opening. Core setFocus() sends focus back to
+            // data-origin when the drawer hides; drop it so the ring stays off the
+            // message toggle. Escape and the drawer close button publish HIDE themselves
+            // and still return focus there.
+            drawerRoot.removeAttribute('data-origin');
             PubSub.publish(MessageDrawerEvents.HIDE);
         }
         const container = document.getElementById(MESSAGE_CONTAINER_ID);
