@@ -235,6 +235,120 @@ body.theme-boost-union-everon-focus-mode .drawer.drawer-top {
     }
 }
 
+/* AIM Work / Tutor / Studio.
+ * Launchers match .drawer-toggler: gone immediately, no slide.
+ * An open side drawer keeps aria-hidden="false" / --open, same as Boost
+ * keeping .show, so leaving focus replays the open motion.
+ * The close motion is the one the plugin already transitions:
+ * clip-path on the anchored card (limitedwidth / standard, ≥992px), which
+ * is the block drawer; right off-screen below lg and when the panel is
+ * edge-flush. Course index is the left drawer and collapses width; these
+ * panels sit on the right, so they follow the block drawer.
+ * Widget mode (floating panel) fades with its own opacity transition. */
+html.theme-boost-union-everon-focus-mode .local-aim-work__toggle,
+body.theme-boost-union-everon-focus-mode .local-aim-work__toggle,
+html.theme-boost-union-everon-focus-mode .local-aim-tutor__toggle,
+body.theme-boost-union-everon-focus-mode .local-aim-tutor__toggle,
+html.theme-boost-union-everon-focus-mode .local-aim-studio__toggle,
+body.theme-boost-union-everon-focus-mode .local-aim-studio__toggle {
+    display: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+html.theme-boost-union-everon-focus-mode .local-aim-work--drawer-mode .local-aim-work__drawer--open,
+body.theme-boost-union-everon-focus-mode .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-work--drawer-mode .local-aim-work__drawer--open {
+    right: calc(-1 * var(--aimw-drawer-width, 400px) - 10px) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+html.theme-boost-union-everon-focus-mode .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open,
+body.theme-boost-union-everon-focus-mode .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open {
+    right: calc(-1 * var(--aimt-drawer-width, 400px) - 10px) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+html.theme-boost-union-everon-focus-mode .local-aim-studio--drawer-mode .local-aim-studio__drawer--open,
+body.theme-boost-union-everon-focus-mode .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-studio--drawer-mode .local-aim-studio__drawer--open {
+    right: calc(-1 * var(--aims-drawer-width, 400px) - 10px) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+@media (min-width: 992px) {
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-work--drawer-mode .local-aim-work__drawer--open,
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-work--drawer-mode .local-aim-work__drawer--open,
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-work--drawer-mode .local-aim-work__drawer--open,
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-work--drawer-mode .local-aim-work__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-work--drawer-mode .local-aim-work__drawer--open,
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open,
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open,
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open,
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-tutor--drawer-mode .local-aim-tutor__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-tutor--drawer-mode .local-aim-tutor__drawer--open,
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.limitedwidth .local-aim-studio--drawer-mode .local-aim-studio__drawer--open,
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+    html.theme-boost-union-everon-focus-mode body.pagelayout-standard .local-aim-studio--drawer-mode .local-aim-studio__drawer--open,
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.limitedwidth .local-aim-studio--drawer-mode .local-aim-studio__drawer--open,
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-studio--drawer-mode .local-aim-studio__drawer[aria-hidden="false"],
+    body.theme-boost-union-everon-focus-mode.pagelayout-standard .local-aim-studio--drawer-mode .local-aim-studio__drawer--open {
+        right: auto !important;
+        clip-path: inset(0 100% 0 0) !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+}
+
+html.theme-boost-union-everon-focus-mode .local-aim-work:not(.local-aim-work--drawer-mode) .local-aim-work__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-work:not(.local-aim-work--drawer-mode) .local-aim-work__drawer[aria-hidden="false"],
+html.theme-boost-union-everon-focus-mode .local-aim-tutor:not(.local-aim-tutor--drawer-mode) .local-aim-tutor__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-tutor:not(.local-aim-tutor--drawer-mode) .local-aim-tutor__drawer[aria-hidden="false"],
+html.theme-boost-union-everon-focus-mode .local-aim-studio:not(.local-aim-studio--drawer-mode) .local-aim-studio__drawer[aria-hidden="false"],
+body.theme-boost-union-everon-focus-mode .local-aim-studio:not(.local-aim-studio--drawer-mode) .local-aim-studio__drawer[aria-hidden="false"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode .aimw-drawer-backdrop.is-visible,
+body.theme-boost-union-everon-focus-mode .aimw-drawer-backdrop.is-visible,
+html.theme-boost-union-everon-focus-mode .aimt-drawer-backdrop.is-visible,
+body.theme-boost-union-everon-focus-mode .aimt-drawer-backdrop.is-visible,
+html.theme-boost-union-everon-focus-mode .aims-drawer-backdrop.is-visible,
+body.theme-boost-union-everon-focus-mode .aims-drawer-backdrop.is-visible {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+html.theme-boost-union-everon-focus-mode #page.drawers.aimw-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+html.theme-boost-union-everon-focus-mode #page.drawers.aimw-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper,
+html.theme-boost-union-everon-focus-mode #page.drawers.aimt-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+html.theme-boost-union-everon-focus-mode #page.drawers.aimt-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper,
+html.theme-boost-union-everon-focus-mode #page.drawers.aims-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+html.theme-boost-union-everon-focus-mode #page.drawers.aims-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aimw-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aimw-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aimt-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aimt-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aims-drawer-push .stickyfooter .sticky-footer-content-wrapper,
+body.theme-boost-union-everon-focus-mode #page.drawers.aims-drawer-push .stickyfooter .sticky-footer-supplementary-wrapper {
+    margin-right: 0 !important;
+}
+
 /* Off-canvas is the navbar 9-dots drawer (non-editing) or an inline collapse (editing).
  * Hide the control, the divider in front of it, and the editing panel. An open
  * drawer keeps its .show class; only the dimmed backdrop is suppressed here. */
