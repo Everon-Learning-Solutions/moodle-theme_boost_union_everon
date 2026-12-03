@@ -148,11 +148,11 @@
 }
 
 /*
- * Accessibility, messages, notifications, starred, and Launch Pad use the
- * system border (--bs-border-color), not the accent-tinted usermenu edge.
- * Drop the accent hairline from the shadow so it does not recolor that edge.
- * Usermenu keeps --everon-popover-border from :root.
+ * Accessibility, messages, notifications, starred, Launch Pad, and the profile
+ * usermenu use the system border (--bs-border-color). Drop the accent hairline
+ * from the shadow so it does not recolor that edge.
  */
+.usermenu,
 #nav-accessibility-popover-container,
 #nav-message-popover-container,
 [data-region="popover-region-messages"],
@@ -166,6 +166,7 @@
     --everon-popover-shadow: 0 12px 36px rgba(63, 68, 78, 0.14);
 }
 
+:root[data-bs-theme="dark"] .usermenu,
 :root[data-bs-theme="dark"] #nav-accessibility-popover-container,
 :root[data-bs-theme="dark"] #nav-message-popover-container,
 :root[data-bs-theme="dark"] [data-region="popover-region-messages"],

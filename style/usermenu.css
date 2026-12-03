@@ -37,7 +37,7 @@
     z-index: 1050;
 }
 
-/* Caret pointing toward the avatar (outer = brand border, inner = panel fill) */
+/* Caret pointing toward the avatar (outer = system border, inner = panel fill) */
 .usermenu #user-action-menu.dropdown-menu::before,
 .usermenu #user-action-menu.dropdown-menu::after {
     content: "";
@@ -53,7 +53,7 @@
     right: 1.05rem;
     border-left: 10px solid transparent;
     border-right: 10px solid transparent;
-    border-bottom: 10px solid color-mix(in srgb, var(--everon-popover-accent) 55%, rgba(63, 68, 78, 0.28));
+    border-bottom: 10px solid var(--bs-border-color, #dee2e6);
     z-index: 1;
 }
 
