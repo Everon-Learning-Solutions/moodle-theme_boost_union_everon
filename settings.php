@@ -37,7 +37,9 @@ if ($hassiteconfig || has_capability('theme/boost_union:configure', context_syst
     // settings and which is automatically linked from the theme selector page.
     // To avoid that there appears a broken "Everon" settings page, we redirect the user to a settings
     // overview page if he opens this page.
-    $mainsettingspageurl = new \core\url('/admin/settings.php', ['section' => 'themesettingeveron']);
+    // Core creates themesetting{themename} (see admin/settings/appearance.php) and links it from
+    // the theme selector. This child theme does not populate that page; redirect to the real one.
+    $mainsettingspageurl = new \core\url('/admin/settings.php', ['section' => 'themesettingboost_union_everon']);
     if ($ADMIN->fulltree && $PAGE->has_set_url() && $PAGE->url->compare($mainsettingspageurl)) {
         redirect(new \core\url('/admin/settings.php', ['section' => 'theme_boost_union_everon']));
     }
